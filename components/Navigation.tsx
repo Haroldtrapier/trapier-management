@@ -7,9 +7,9 @@ import Icon from './Icon';
 import { primaryCta } from '@/lib/site';
 
 const links = [
-  { href: '/#approach', label: 'Approach', match: '/#approach' },
-  { href: '/federal', label: 'Federal', match: '/federal' },
-  { href: '/#platforms', label: 'Platforms', match: '/#platforms' },
+  { href: '/#approach', label: 'AI services', match: '/#approach' },
+  { href: '/government-contracting', label: 'Government contracting', match: '/government-contracting' },
+  { href: '/federal', label: 'Federal buyers', match: '/federal' },
   { href: '/about', label: 'About', match: '/about' },
   { href: '/contact', label: 'Contact', match: '/contact' },
 ];
@@ -48,14 +48,14 @@ export default function Navigation() {
           <Wordmark />
         </Link>
 
-        <div className="hidden items-center gap-8 lg:flex">
+        <div className="hidden items-center gap-8 xl:flex">
           <ul className="flex items-center gap-8">
             {links.map((l) => (
               <li key={l.href}>
                 <Link
                   href={l.href}
                   aria-current={isCurrent(l.match) ? 'page' : undefined}
-                  className="body-4 font-medium text-ink-secondary transition-colors duration-300 ease-brand hover:text-ink aria-[current=page]:text-ink aria-[current=page]:underline aria-[current=page]:decoration-gold-500 aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8"
+                  className="body-4 whitespace-nowrap font-medium text-ink-secondary transition-colors duration-300 ease-brand hover:text-ink aria-[current=page]:text-ink aria-[current=page]:underline aria-[current=page]:decoration-gold-500 aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8"
                 >
                   {l.label}
                 </Link>
@@ -67,7 +67,7 @@ export default function Navigation() {
 
         <button
           type="button"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full text-ink hover:bg-surface-sunken lg:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-full text-ink hover:bg-surface-sunken xl:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? 'Close menu' : 'Open menu'}
@@ -78,7 +78,7 @@ export default function Navigation() {
       </nav>
 
       {open && (
-        <div id="mobile-menu" className="border-t border-line bg-surface lg:hidden">
+        <div id="mobile-menu" className="border-t border-line bg-surface xl:hidden">
           <ul className="container-page flex flex-col py-4">
             {links.map((l) => (
               <li key={l.href}>

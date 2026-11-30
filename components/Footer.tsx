@@ -3,7 +3,7 @@ import { Wordmark } from './Navigation';
 import { site } from '@/lib/site';
 
 const cols = [
-  { title: 'Company', links: [ { href: '/about', label: 'About' }, { href: '/federal', label: 'Federal buyers' }, { href: '/contact', label: 'Contact' } ] },
+  { title: 'Company', links: [ { href: '/about', label: 'About' }, { href: '/government-contracting', label: 'Government contracting' }, { href: '/federal', label: 'Federal buyers' }, { href: '/contact', label: 'Contact' } ] },
   { title: 'Platforms', links: [ { href: site.platforms.sturgeon, label: 'Sturgeon AI', ext: true }, { href: site.platforms.govcon, label: 'GovCon Command Center', ext: true }, { href: '/contact?topic=capture-desk', label: 'Capture Desk' } ] },
   { title: 'Resources', links: [ { href: '/ai-maturity-assessment', label: 'AI readiness score' }, { href: '/ai-maturity-model', label: 'AI Maturity Model' } ] },
 ];
@@ -17,7 +17,7 @@ export default function Footer() {
           <div className="lg:col-span-5">
             <Link href="/" className="inline-flex min-h-11 items-center rounded-lg text-ink" aria-label="Trapier Management home"><Wordmark /></Link>
             <p className="body-3 mt-6 max-w-sm text-ink-secondary">
-              A service-disabled veteran-owned firm that finds where AI pays back, builds it, and trains your people to run it.
+              A service-disabled veteran-owned firm that finds where AI pays back, builds it, trains your people to run it, and helps small businesses compete for government contracts.
             </p>
             <dl className="mt-8 grid max-w-sm grid-cols-2 gap-4">
               <div><dt className="caption-2 text-ink-muted">CAGE</dt><dd className="mt-1 font-mono text-sm text-ink">{site.cage}</dd></div>

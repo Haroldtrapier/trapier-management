@@ -6,6 +6,7 @@ import { site } from '@/lib/site';
 
 const topics = [
   { value: 'assessment', label: 'AI assessment or build' },
+  { value: 'govcon', label: 'Government contracting help' },
   { value: 'federal', label: 'Federal: request capability statement' },
   { value: 'teaming', label: 'Teaming with a prime' },
   { value: 'capture-desk', label: 'Capture Desk' },

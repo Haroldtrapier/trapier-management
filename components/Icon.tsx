@@ -1,5 +1,5 @@
 // One icon family, one stroke weight (1.5), drawn in the Phosphor regular style.
-type Name = 'arrow-right' | 'arrow-up-right' | 'check' | 'shield' | 'compass' | 'cpu' | 'graduation' | 'chart' | 'users' | 'building' | 'target' | 'file' | 'plus' | 'list' | 'x' | 'flag';
+type Name = 'arrow-right' | 'arrow-up-right' | 'check' | 'shield' | 'compass' | 'cpu' | 'graduation' | 'chart' | 'users' | 'building' | 'target' | 'file' | 'plus' | 'list' | 'x' | 'flag' | 'search' | 'scale' | 'send';
 
 const paths: Record<Name, JSX.Element> = {
   'arrow-right': <path d="M4 12h16m-6-6 6 6-6 6" />,
@@ -18,6 +18,9 @@ const paths: Record<Name, JSX.Element> = {
   list: <path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01" />,
   x: <path d="m6 6 12 12M18 6 6 18" />,
   flag: <path d="M5 21V4m0 0h11l-2 4 2 4H5" />,
+  search: <><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></>,
+  scale: <><path d="M12 4v16M7 20h10M5 7h14" /><path d="m5 7-2.5 6a2.5 2.5 0 0 0 5 0L5 7Zm14 0-2.5 6a2.5 2.5 0 0 0 5 0L19 7Z" /></>,
+  send: <><path d="M21 3 10 14" /><path d="M21 3 14.5 21l-4.5-7-7-4.5L21 3Z" /></>,
 };
 
 export default function Icon({ name, className = 'h-6 w-6' }: { name: Name; className?: string }) {

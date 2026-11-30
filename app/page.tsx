@@ -9,7 +9,7 @@ import { primaryCta, site } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: { absolute: 'Trapier Management | AI that pays back, built by an SDVOSB' },
-  description: 'We find where AI pays back in your operation, build the systems, and train your people to run them. Service-disabled veteran-owned. CAGE 12LN8.',
+  description: 'We find where AI pays back in your operation, build the systems, and train your people to run them. We also help small and veteran-owned businesses compete for government contracts. Service-disabled veteran-owned. CAGE 12LN8.',
   alternates: { canonical: '/' },
 };
 
@@ -31,6 +31,13 @@ const steps = [
   },
 ];
 
+const govcon = [
+  { icon: 'search' as const, t: 'Find', b: 'Opportunities matched to your codes and set-asides.' },
+  { icon: 'scale' as const, t: 'Decide', b: 'A written bid or no-bid call before anyone writes.' },
+  { icon: 'send' as const, t: 'Respond', b: 'Capture and proposal support through Capture Desk.' },
+  { icon: 'shield' as const, t: 'Get ready', b: 'SAM.gov, certifications and a capability statement.' },
+];
+
 const stalls = [
   ['No business case', 'The project started with a tool, not a problem that costs money.'],
   ['No workflow map', 'Nobody wrote down how the work actually gets done before automating it.'],
@@ -47,7 +54,7 @@ const audiences = [
     body: 'Construction, retail, hospitality and insurance teams with real operational problems and no appetite for science projects.',
   },
   {
-    icon: 'target' as const, title: 'Small and veteran-owned contractors', href: '/#platforms', link: 'See the platforms',
+    icon: 'target' as const, title: 'Small and veteran-owned contractors', href: '/government-contracting', link: 'See government contracting',
     body: 'Firms trying to win federal work, with software and capture support built by people who have chased those contracts themselves.',
   },
 ];
@@ -62,7 +69,7 @@ const faqs: FaqItem[] = [
   { q: 'What does the free AI readiness score involve?', a: 'Three questions about your data, your current AI use and your team. Your score shows on screen right away. If you want to go further, you can book a strategy session from the results page. Nothing is required to see your score.' },
   { q: 'How is that different from the full AI Maturity Assessment?', a: 'The free score is a quick read. The full assessment is a paid engagement that scores your organization across all 8 dimensions of the Trapier AI Maturity Model, maps your workflows, and ends with ranked use cases and a 90-day roadmap.' },
   { q: 'Do you only advise, or do you build?', a: 'We build. The assessment tells us what is worth building, and then our team builds and connects the systems, tests them, and trains the people who will run them.' },
-  { q: 'What industries do you work with?', a: 'Federal agencies and their primes, and traditional industries such as construction, retail, hospitality and insurance. We also support small and veteran-owned contractors through our GovCon platforms.' },
+  { q: 'What industries do you work with?', a: 'Federal agencies and their primes, and traditional industries such as construction, retail, hospitality and insurance. We also help small and veteran-owned businesses compete for government contracts.' },
   { q: 'How do federal agencies work with Trapier?', a: 'Trapier Management LLC is an SBA-certified Service-Disabled Veteran-Owned Small Business, CAGE 12LN8. Our SAM.gov registration is active. Our federal page lists our identifiers and how to request a capability statement.' },
   { q: 'Will AI replace our people?', a: 'That is not how we design it. We target the repetitive work that eats your team’s week, and we train your people to own the systems. Every customer-facing step keeps a human check.' },
   { q: 'How do you handle our data?', a: 'We work inside the tools and permissions you approve, and we put guardrails on every agent we ship. Specific security and data-handling terms are set in each engagement agreement.' },
@@ -85,7 +92,8 @@ export default function Home() {
               AI that pays back.<br />Built, proven and run by your team.
             </h1>
             <p className="body-1 mt-8 max-w-prose text-ink-secondary">
-              Trapier Management finds where AI saves time or makes money in your operation, builds the systems, and trains your people to run them.
+              We find where AI saves time or makes money in your operation, build the systems, and train your people to run them. We also help small businesses compete for{' '}
+              <Link href="/government-contracting" className="text-ink underline decoration-gold-500 decoration-2 underline-offset-4 hover:text-ink-accent">government contracts</Link>.
             </p>
             <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
               <Link href={primaryCta.href} className="btn-lg btn-primary">
@@ -157,6 +165,34 @@ export default function Home() {
               </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Government contracting */}
+      <section id="government-contracting" className="theme-dark relative section scroll-mt-16 overflow-hidden bg-surface">
+        <div className="pointer-events-none absolute -left-32 top-0 h-96 w-96 rounded-full bg-gold-500/15 blur-3xl" aria-hidden="true" />
+        <div className="pointer-events-none absolute -bottom-40 right-0 h-[420px] w-[420px] rounded-full bg-navy-400/20 blur-3xl" aria-hidden="true" />
+        <div className="container-page relative grid gap-16 lg:grid-cols-12">
+          <div className="lg:col-span-5" data-reveal>
+            <p className="eyebrow">Government contracting</p>
+            <h2 className="heading-2 mt-4 text-ink">Compete for government contracts with a plan.</h2>
+            <p className="body-2 mt-6 text-ink-secondary">
+              We help small and veteran-owned businesses find the right opportunities, decide what is worth bidding, and get a compliant response out the door. Led by a service-disabled veteran who has won multiple prime federal contracts.
+            </p>
+            <Link href="/government-contracting" className="btn-lg btn-secondary mt-10">
+              See government contracting
+              <Icon name="arrow-right" className="h-5 w-5" />
+            </Link>
+          </div>
+          <ul className="grid gap-6 sm:grid-cols-2 lg:col-span-6 lg:col-start-7">
+            {govcon.map((g, i) => (
+              <li key={g.t} className={`rounded-2xl border border-line bg-surface-raised p-8 ${i % 2 === 1 ? 'sm:mt-10' : ''}`} data-reveal>
+                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 text-navy-950"><Icon name={g.icon} /></span>
+                <h3 className="heading-4 mt-6 text-ink">{g.t}</h3>
+                <p className="body-3 mt-3 text-ink-secondary">{g.b}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
