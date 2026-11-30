@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Icon from '@/components/Icon';
 import CtaBand from '@/components/CtaBand';
-import Placeholder from '@/components/Placeholder';
 import { site } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -33,9 +32,8 @@ export default function FederalPage() {
     ['CAGE code', <span key="c" className="font-mono">{site.cage}</span>],
     ['UEI', <span key="u" className="font-mono">{site.uei}</span>],
     ['SAM.gov registration', site.samStatus],
-    ['NAICS codes', <Placeholder key="n" name="naics_codes" />],
-    ['PSC codes', <Placeholder key="p" name="psc_codes" />],
-    ['Contract vehicles', <Placeholder key="v" name="contract_vehicles" />],
+    ['PSC codes', <span key="p" className="font-mono">{site.psc.join(', ')}</span>],
+    ['Contract vehicles', site.vehicles],
     ['Point of contact', <span key="poc">{site.founder}, {site.founderTitle}<br /><a href={`mailto:${site.email}`} className="text-ink-accent underline-offset-4 hover:underline">{site.email}</a></span>],
   ];
 
@@ -47,7 +45,7 @@ export default function FederalPage() {
           <p className="eyebrow flex items-center gap-2"><Icon name="flag" className="h-4 w-4" />For federal buyers and primes</p>
           <h1 className="heading-1 mt-6 max-w-4xl text-ink">An AI partner built for federal work.</h1>
           <p className="body-1 mt-8 max-w-prose text-ink-secondary">
-            Trapier Management is an SBA-certified service-disabled veteran-owned small business. We assess, build and train for AI work, and we team with primes that need SDVOSB participation.
+            Trapier Management is a registered federal contractor and an SBA-certified service-disabled veteran-owned small business. We assess, build and train for AI work, and we team with primes that need SDVOSB participation.
           </p>
           <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
             <Link href={cta.href} className="btn-lg btn-primary">{cta.label}<Icon name="file" className="h-5 w-5" /></Link>
@@ -61,7 +59,7 @@ export default function FederalPage() {
           <div className="lg:col-span-4" data-reveal>
             <p className="eyebrow">Capability snapshot</p>
             <h2 className="heading-3 mt-4 text-ink">The facts your market research needs.</h2>
-            <p className="body-3 mt-6 text-ink-secondary">Identifiers appear exactly as registered. Ask for the full capability statement for competencies, codes and contacts in one page.</p>
+            <p className="body-3 mt-6 text-ink-secondary">Identifiers appear exactly as registered. Ask for the full capability statement for competencies and contacts in one page.</p>
           </div>
           <dl className="divide-y divide-line rounded-2xl border border-line bg-surface-raised lg:col-span-8" data-reveal>
             {rows.map(([k, v]) => (
@@ -110,14 +108,8 @@ export default function FederalPage() {
       </section>
 
       <section className="section border-t border-line bg-surface-sunken">
-        <div className="container-page grid gap-6 lg:grid-cols-2">
-          <article className="rounded-2xl border border-dashed border-gold-500 bg-surface-raised p-8" data-reveal>
-            <p className="eyebrow">Past performance</p>
-            <h2 className="heading-4 mt-4 text-ink">Trapier Management</h2>
-            <p className="mt-4"><Placeholder name="trapier_past_performance" note="Only Trapier's own awards. Leave empty until one exists." /></p>
-            <p className="body-4 mt-4 text-ink-muted">Add only contracts awarded to Trapier Management LLC.</p>
-          </article>
-          <article className="rounded-2xl border border-line bg-surface-raised p-8" data-reveal>
+        <div className="container-page">
+          <article className="max-w-3xl rounded-2xl border border-line bg-surface-raised p-8" data-reveal>
             <p className="eyebrow">Founder experience</p>
             <h2 className="heading-4 mt-4 text-ink">Before Trapier</h2>
             <p className="body-3 mt-4 text-ink-secondary">

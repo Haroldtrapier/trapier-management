@@ -149,6 +149,9 @@ export default function GovernmentContractingPage() {
             <p className="eyebrow">Who it is for</p>
             <h2 className="heading-3 mt-4 text-ink">Businesses ready to treat government work as a real line of business.</h2>
             <p className="body-3 mt-6 text-ink-secondary">
+              We are government contractors ourselves: a registered federal contractor and an SBA-certified SDVOSB, with an active SAM.gov registration. We use the same tools and process on our own bids.
+            </p>
+            <p className="body-3 mt-4 text-ink-secondary">
               Buying for an agency, or a prime looking for an SDVOSB partner?{' '}
               <Link href="/federal" className="font-semibold text-ink underline decoration-gold-500 decoration-2 underline-offset-4">See our federal page</Link>.
             </p>

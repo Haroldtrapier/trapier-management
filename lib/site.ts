@@ -12,11 +12,8 @@ export const site = {
   certification: 'SBA-certified Service-Disabled Veteran-Owned Small Business (SDVOSB)',
   // Confirmed by SAM.gov activation notice, 2026-11-27. Next annual renewal 2027-11-24.
   samStatus: 'Active',
-  // Placeholders Harold must fill before launch.
-  naics: '{{naics_codes}}',
-  psc: '{{psc_codes}}',
-  vehicles: '{{contract_vehicles}}',
-  pastPerformance: '{{trapier_past_performance}}',
+  psc: ['DA01', 'R408', 'R499', 'U012'],
+  vehicles: 'Open market. No GSA Schedule yet.',
   platforms: {
     sturgeon: 'https://sturgeongov.com',
     govcon: 'https://govconcommandcenter.com',

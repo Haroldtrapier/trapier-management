@@ -177,7 +177,7 @@ export default function Home() {
             <p className="eyebrow">Government contracting</p>
             <h2 className="heading-2 mt-4 text-ink">Compete for government contracts with a plan.</h2>
             <p className="body-2 mt-6 text-ink-secondary">
-              We help small and veteran-owned businesses find the right opportunities, decide what is worth bidding, and get a compliant response out the door. Led by a service-disabled veteran who has won multiple prime federal contracts.
+              We are a registered federal contractor ourselves, and we help small and veteran-owned businesses find the right opportunities, decide what is worth bidding, and get a compliant response out the door. Led by a service-disabled veteran who has won multiple prime federal contracts.
             </p>
             <Link href="/government-contracting" className="btn-lg btn-secondary mt-10">
               See government contracting
@@ -281,24 +281,6 @@ export default function Home() {
               Before Trapier, Harold won seven federal contracts, worth close to $6M, with a previous company. That experience shapes how we build our GovCon platforms and how we work with federal buyers.
             </p>
             <p className="body-4 mt-8 text-ink-muted">{site.founder}, {site.founderTitle}</p>
-          </div>
-        </div>
-      </section>
-
-      {/* Proof (placeholders until real, approved results exist) */}
-      <section className="section border-t border-line bg-surface-sunken">
-        <div className="container-page">
-          <div className="max-w-prose" data-reveal>
-            <p className="eyebrow">Results</p>
-            <h2 className="heading-3 mt-4 text-ink">Client results, in their words.</h2>
-          </div>
-          <div className="mt-12 grid gap-6 lg:grid-cols-2">
-            {['case_study_1', 'testimonial_1'].map((k) => (
-              <div key={k} className="rounded-2xl border border-dashed border-gold-500 bg-surface-raised p-8" data-reveal>
-                <Placeholder name={k} note="Add only a real client result with the client’s written permission" />
-                <p className="body-4 mt-4 text-ink-muted">Replace with a real, permissioned client result before launch. This block does not render a claim.</p>
-              </div>
-            ))}
           </div>
         </div>
       </section>
