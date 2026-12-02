@@ -1,3 +1,6 @@
+import Link from "next/link";
+import { PRODUCTS } from "@/lib/site";
+
 export const metadata = {
   title: "Trapier Management LLC - AI Transformation & Strategic Consulting",
   description: "Service-Connected Disabled Veteran-Owned Small Business (SDVOSB) providing AI Maturity Assessments for Fortune 500, AI Systems for Blue Collar Industries, and GovCon Intelligence. CAGE Code: 12LN8",
@@ -25,7 +28,7 @@ export default function HomePage() {
                 ⚡ CAGE Code: 12LN8
               </div>
             </div>
-            <h1 className="text-6xl font-extrabold mb-6 leading-tight bg-gradient-to-r from-white via-blue-100 to-purple-200 bg-clip-text text-transparent">
+            <h1 className="text-4xl md:text-6xl font-extrabold mb-6 leading-tight bg-gradient-to-r from-white via-blue-100 to-purple-200 bg-clip-text text-transparent">
               Transform Your Business with AI Intelligence
             </h1>
             <p className="text-2xl mb-8 text-blue-100 font-light">
@@ -389,6 +392,25 @@ export default function HomePage() {
             <a href="/contact" className="inline-block bg-gradient-to-r from-yellow-400 to-orange-500 text-gray-900 px-12 py-5 rounded-xl font-bold text-xl hover:shadow-2xl hover:shadow-yellow-500/50 transition-all transform hover:scale-105">
               🏛️ Discuss GovCon Services →
             </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Product Suite */}
+      <section className="py-20 bg-gray-50">
+        <div className="max-w-6xl mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl md:text-5xl font-black text-gray-900 mb-4">The Trapier Product Suite</h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">Platforms we built and operate, available to your team today.</p>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {PRODUCTS.map((p) => (
+              <Link key={p.slug} href={`/products/${p.slug}`} className="group bg-white rounded-2xl p-6 shadow-lg border border-gray-100 hover:shadow-xl hover:border-blue-200 transition-all">
+                <div className="text-sm font-semibold text-blue-700 mb-2">{p.tagline}</div>
+                <div className="text-2xl font-bold text-gray-900 mb-4">{p.name}</div>
+                <div className="text-blue-900 font-semibold group-hover:translate-x-1 transition-transform">Learn more →</div>
+              </Link>
+            ))}
           </div>
         </div>
       </section>

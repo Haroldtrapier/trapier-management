@@ -1,6 +1,9 @@
-"use client";
-
 import Link from "next/link";
+
+export const metadata = {
+  title: "Empire Build Lab - Custom AI Development | Trapier Management",
+  description: "Custom AI systems designed and built for your operations.",
+};
 
 export default function EmpireBuildLab() {
   return (

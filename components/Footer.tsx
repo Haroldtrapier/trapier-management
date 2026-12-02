@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PRODUCTS } from "@/lib/site";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -6,7 +7,7 @@ export default function Footer() {
   return (
     <footer className="bg-gray-900 text-gray-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
           <div>
             <h3 className="text-white text-xl font-bold mb-4">Trapier Management LLC</h3>
             <p className="text-gray-400 mb-4">
@@ -16,7 +17,7 @@ export default function Footer() {
               <span className="bg-blue-900 text-white px-3 py-1 rounded">SDVOSB Certified</span>
             </div>
             <div className="mt-4">
-              <p className="text-sm text-gray-400">Charlotte, North Carolina</p>
+              <p className="text-sm text-gray-400">CAGE Code: 12LN8 · Serving clients nationwide</p>
               <a href="mailto:info@trapiermanagement.com" className="text-sm text-blue-400 hover:text-blue-300">
                 info@trapiermanagement.com
               </a>
@@ -27,6 +28,15 @@ export default function Footer() {
             <ul className="space-y-2">
               <li><Link href="/ai-maturity-model" className="hover:text-white transition">AI Maturity Model</Link></li>
               <li><Link href="/ai-maturity-assessment" className="hover:text-white transition">Free Assessment</Link></li>
+              <li><Link href="/roi-calculator" className="hover:text-white transition">ROI Calculator</Link></li>
+            </ul>
+          </div>
+          <div>
+            <h4 className="text-white font-semibold mb-4">Products</h4>
+            <ul className="space-y-2">
+              {PRODUCTS.map((p) => (
+                <li key={p.slug}><Link href={`/products/${p.slug}`} className="hover:text-white transition">{p.name}</Link></li>
+              ))}
             </ul>
           </div>
           <div>

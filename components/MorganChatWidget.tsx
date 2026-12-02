@@ -36,26 +36,21 @@ export default function MorganChatWidget() {
     setIsLoading(true);
 
     try {
-      const response = await fetch(process.env.NEXT_PUBLIC_MORGAN_API_URL || "http://localhost:8000/chat", {
+      const response = await fetch("/api/morgan", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          message: input,
-          conversation_history: messages
-        }),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: [...messages, userMessage] }),
       });
-
-      if (!response.ok) throw new Error("Failed to get response");
-
-      const data = await response.json();
-      setMessages(data.conversation_history);
+      const data = await response.json().catch(() => ({}));
+      setMessages(prev => [...prev, {
+        role: "assistant",
+        content: data.reply || "I apologize, but I encountered an error. Please try again or email info@trapiermanagement.com",
+      }]);
     } catch (error) {
       console.error("Error:", error);
       setMessages(prev => [...prev, {
         role: "assistant",
-        content: "I apologize, but I encountered an error. Please try again or contact us directly at contact@trapiermanagement.com"
+        content: "I apologize, but I encountered an error. Please try again or email info@trapiermanagement.com"
       }]);
     } finally {
       setIsLoading(false);

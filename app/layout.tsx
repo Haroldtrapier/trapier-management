@@ -4,10 +4,30 @@ import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 import GoogleAnalytics from '@/components/GoogleAnalytics'
 import MorganChatWidget from '@/components/MorganChatWidget'
+import { SITE } from '@/lib/site'
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE.url),
   title: 'Trapier Management LLC - AI Transformation for Traditional Industries',
-  description: 'Service-Connected Disabled Veteran-Owned Small Business (SDVOSB) specializing in AI transformation for Fortune 500 companies in construction, retail, hospitality, and insurance. CAGE Code: 12LN8',
+  description: SITE.description,
+  openGraph: {
+    type: 'website',
+    siteName: SITE.name,
+    title: 'Trapier Management LLC - AI Transformation & GovCon Intelligence',
+    description: SITE.description,
+    url: SITE.url,
+  },
+  twitter: { card: 'summary_large_image' },
+}
+
+const orgJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: SITE.name,
+  url: SITE.url,
+  email: SITE.email,
+  description: SITE.description,
+  address: { '@type': 'PostalAddress', addressLocality: 'Charlotte', addressRegion: 'NC', addressCountry: 'US' },
 }
 
 export default function RootLayout({
@@ -18,6 +38,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
         <GoogleAnalytics />
         <Navigation />
         {children}
