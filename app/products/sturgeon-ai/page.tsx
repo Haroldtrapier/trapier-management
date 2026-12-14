@@ -1,6 +1,9 @@
-"use client";
-
 import Link from "next/link";
+
+export const metadata = {
+  title: "Sturgeon AI - Government Contracting Intelligence | Trapier Management",
+  description: "AI that finds, qualifies, and helps you win federal contracts.",
+};
 
 export default function SturgeonAI() {
   return (

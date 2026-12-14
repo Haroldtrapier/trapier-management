@@ -1,6 +1,9 @@
-"use client";
-
 import Link from "next/link";
+
+export const metadata = {
+  title: "Harpoon AI - Sales & Outreach Automation | Trapier Management",
+  description: "AI-powered lead qualification and personalized outreach that never stops working.",
+};
 
 export default function HarpoonAI() {
   return (

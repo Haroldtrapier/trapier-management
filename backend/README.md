@@ -1,3 +1,5 @@
+# DEPRECATED: Morgan now runs inside the Next.js app at app/api/morgan/route.ts. This FastAPI backend is kept for reference only.
+
 # Morgan AI Backend
 
 FastAPI backend for Morgan AI chatbot integration with Claude API.
