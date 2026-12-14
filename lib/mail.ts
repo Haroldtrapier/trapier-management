@@ -43,7 +43,8 @@ export async function forwardToWebhook(payload: Record<string, unknown>) {
   const url = process.env.LEAD_WEBHOOK_URL;
   if (!url) return;
   try {
-    await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+    const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+    if (!res.ok) console.error(`Lead webhook returned ${res.status} ${res.statusText}`);
   } catch (err) {
     console.error("Lead webhook failed:", err);
   }

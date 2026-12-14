@@ -1,130 +1,83 @@
-import Link from "next/link";
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import Icon from '@/components/Icon';
+import CtaBand from '@/components/CtaBand';
+import { primaryCta } from '@/lib/site';
 
-export const metadata = {
-  title: "AI Maturity Model - Strategic Framework | Trapier Management",
-  description:
-    "The Trapier AI Maturity Model scores AI readiness across 8 dimensions and turns the result into a 90-day roadmap for traditional industries and government contractors.",
+export const metadata: Metadata = {
+  title: 'The Trapier AI Maturity Model',
+  description: 'The framework behind every Trapier engagement: 8 dimensions and 5 levels that show where an organization stands on AI and where it will pay back first.',
+  alternates: { canonical: '/ai-maturity-model' },
 };
 
-const LEVELS = [
-  { name: "Beginner", range: "0–10", color: "from-red-500 to-orange-500", text: "AI is ad hoc or absent. Data is scattered and processes are manual. The priority is foundation: data, policy, and one clear use case." },
-  { name: "Developing", range: "11–20", color: "from-orange-500 to-yellow-500", text: "Pilots and experiments exist but rarely reach production. The priority is picking winners and proving measurable value." },
-  { name: "Intermediate", range: "21–30", color: "from-yellow-500 to-lime-500", text: "AI runs in production in pockets of the business. The priority is integration, governance, and repeatable delivery." },
-  { name: "Advanced", range: "31–35", color: "from-lime-500 to-green-500", text: "AI drives decisions across multiple functions with tracked ROI. The priority is scale and talent depth." },
-  { name: "Optimized", range: "36–40", color: "from-green-500 to-emerald-600", text: "AI is embedded in strategy and operations and improves continuously. The priority is staying ahead." },
+const dimensions = [
+  ['Data foundation', 'Whether the data AI needs exists, is trustworthy, and can be reached.'],
+  ['AI capability', 'What AI is already in use, and whether it is in production or still in pilots.'],
+  ['Process integration', 'How well AI fits into the workflows people actually run every day.'],
+  ['Talent and culture', 'The skills, roles and willingness on the team to use and own AI tools.'],
+  ['Governance and ethics', 'The rules, approvals and guardrails that keep AI use safe and accountable.'],
+  ['Technology infrastructure', 'The platforms, integrations and security the systems will run on.'],
+  ['Value realization', 'Whether AI work is tied to a business case and measured against it.'],
+  ['Innovation and adaptation', 'How quickly the organization tests, learns, and cuts what does not work.'],
 ];
 
-const DIMENSIONS = [
-  { icon: "🗄️", name: "Data Foundation", text: "Quality, accessibility, and governance of the data AI depends on." },
-  { icon: "🤖", name: "AI Capability", text: "Where AI is used today, from experiments to production systems." },
-  { icon: "⚙️", name: "Process Integration", text: "How deeply AI and automation are wired into daily operations." },
-  { icon: "👥", name: "Talent & Culture", text: "Skills, sponsorship, and the team's appetite for change." },
-  { icon: "🛡️", name: "Governance & Ethics", text: "Policy, security, risk, and compliance for AI use." },
-  { icon: "☁️", name: "Technology Infrastructure", text: "Systems, integrations, and platforms that let AI scale." },
-  { icon: "📈", name: "Value Realization", text: "How investments are measured and tied to business outcomes." },
-  { icon: "🚀", name: "Innovation & Adaptation", text: "Speed of testing, learning, and scaling new approaches." },
-];
-
-const PHASES = [
-  { days: "Days 1–15", title: "Assess", items: ["Stakeholder interviews and process walkthroughs", "Scoring across all 8 dimensions", "Data and systems inventory", "Maturity baseline report"] },
-  { days: "Days 16–30", title: "Roadmap", items: ["Use cases ranked by ROI and feasibility", "Quick wins vs. strategic bets", "Governance and policy starter kit", "Executive readout"] },
-  { days: "Days 31–90", title: "Execute", items: ["Launch the first production use case", "Team training tied to real workflows", "KPI tracking against the baseline", "Re-score and plan the next 90 days"] },
-];
+const levels = ['Beginner', 'Developing', 'Intermediate', 'Advanced', 'Optimized'];
 
 export default function AIMaturityModel() {
   return (
-    <main className="min-h-screen">
-      <section className="bg-gradient-to-r from-indigo-900 to-purple-900 text-white py-20">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center">
-            <div className="inline-block bg-yellow-500 text-gray-900 px-6 py-2 rounded-full text-sm font-bold mb-6">STRATEGIC CONSULTING</div>
-            <h1 className="text-5xl md:text-6xl font-bold mb-6">Trapier AI Maturity Model</h1>
-            <p className="text-2xl text-gray-200 mb-4">Stop guessing. Start measuring.</p>
-            <p className="text-xl text-gray-300 mb-8">
-              Eight dimensions. Five maturity levels. One clear roadmap from where you are to a measurable AI advantage in 90 days.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href="/ai-maturity-assessment" className="bg-yellow-500 text-gray-900 px-8 py-4 rounded-lg font-bold text-lg hover:bg-yellow-400 transition">
-                Take Free Assessment
-              </Link>
-              <Link href="/contact" className="bg-white/10 backdrop-blur text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-white/20 transition border border-white/30">
-                Schedule Consultation
-              </Link>
-            </div>
+    <main>
+      <section className="theme-dark relative overflow-hidden bg-surface">
+        <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+        <div className="container-page relative py-24 lg:py-32">
+          <p className="eyebrow">Framework</p>
+          <h1 className="heading-1 mt-6 max-w-4xl text-ink">The Trapier AI Maturity Model.</h1>
+          <p className="body-1 mt-8 max-w-prose text-ink-secondary">Eight dimensions and five levels that show where your organization stands on AI, what is holding it back, and where it will pay back first.</p>
+          <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
+            <Link href={primaryCta.href} className="btn-lg btn-primary">{primaryCta.label}<Icon name="arrow-right" className="h-5 w-5" /></Link>
+            <p className="body-4 text-ink-muted">Free. Eight questions. Your score on screen.</p>
           </div>
         </div>
       </section>
 
-      <section className="py-20 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold mb-4">The 8 Dimensions</h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">Each dimension is scored 0–5. Together they show exactly where AI will pay off and what is holding it back.</p>
+      <section className="section">
+        <div className="container-page">
+          <div className="max-w-prose" data-reveal>
+            <p className="eyebrow">8 dimensions</p>
+            <h2 className="heading-2 mt-4 text-ink">What we score.</h2>
           </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {DIMENSIONS.map((d) => (
-              <div key={d.name} className="bg-white p-6 rounded-xl shadow hover:shadow-lg transition">
-                <div className="text-4xl mb-3">{d.icon}</div>
-                <h3 className="text-lg font-bold mb-2">{d.name}</h3>
-                <p className="text-gray-600 text-sm">{d.text}</p>
-              </div>
+          <ol className="mt-16 grid gap-x-12 sm:grid-cols-2">
+            {dimensions.map(([t, b], i) => (
+              <li key={t} className="flex gap-6 border-t border-line py-8" data-reveal>
+                <span className="font-mono text-sm text-ink-accent">0{i + 1}</span>
+                <div><h3 className="title-1 text-ink">{t}</h3><p className="body-3 mt-2 text-ink-secondary">{b}</p></div>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
-      <section className="py-20">
-        <div className="max-w-5xl mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold mb-4">Five Levels of Maturity</h2>
-            <p className="text-xl text-gray-600">Your total score (out of 40) places you on the curve.</p>
+      <section className="section bg-surface-sunken">
+        <div className="container-page">
+          <div className="max-w-prose" data-reveal>
+            <p className="eyebrow">5 levels</p>
+            <h2 className="heading-2 mt-4 text-ink">Where you land.</h2>
+            <p className="body-2 mt-6 text-ink-secondary">Each dimension is scored on its own, so you see exactly which one is holding the rest back.</p>
           </div>
-          <div className="space-y-4">
-            {LEVELS.map((l, i) => (
-              <div key={l.name} className="flex flex-col sm:flex-row gap-4 bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
-                <div className={`flex-shrink-0 sm:w-48 rounded-lg bg-gradient-to-r ${l.color} text-white p-4`}>
-                  <div className="text-sm font-semibold opacity-90">Level {i + 1} · {l.range}</div>
-                  <div className="text-2xl font-bold">{l.name}</div>
-                </div>
-                <p className="text-gray-700 self-center">{l.text}</p>
-              </div>
+          <ol className="mt-16 grid gap-4 sm:grid-cols-5" data-reveal>
+            {levels.map((l, i) => (
+              <li key={l} className="rounded-2xl border border-line bg-surface-raised p-6">
+                <span className="flex gap-1" aria-hidden="true">
+                  {levels.map((_, n) => <span key={n} className={`h-2 flex-1 rounded-full ${n <= i ? 'bg-gold-500' : 'bg-sand-200'}`} />)}
+                </span>
+                <p className="caption-2 mt-6 text-ink-muted">Level {i + 1}</p>
+                <p className="title-1 mt-2 text-ink">{l}</p>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
-      <section className="py-20 bg-gradient-to-br from-slate-900 to-indigo-900 text-white">
-        <div className="max-w-6xl mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold mb-4">The 90-Day Engagement</h2>
-            <p className="text-xl text-gray-300">From score to strategy to shipped results.</p>
-          </div>
-          <div className="grid md:grid-cols-3 gap-8">
-            {PHASES.map((p) => (
-              <div key={p.title} className="bg-white/5 border border-white/15 rounded-2xl p-8">
-                <div className="text-yellow-300 font-semibold text-sm mb-1">{p.days}</div>
-                <h3 className="text-3xl font-bold mb-4">{p.title}</h3>
-                <ul className="space-y-2">
-                  {p.items.map((item) => (
-                    <li key={item} className="flex gap-2 text-gray-200"><span className="text-yellow-300">✓</span>{item}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="py-20 bg-gray-50">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <h2 className="text-4xl font-bold mb-4">Know your score. Size the prize.</h2>
-          <p className="text-xl text-gray-600 mb-8">Take the free 3-minute assessment, then estimate the dollar impact with our ROI calculator.</p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/ai-maturity-assessment" className="bg-blue-900 text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-blue-800 transition">Take Free Assessment</Link>
-            <Link href="/roi-calculator" className="border-2 border-blue-900 text-blue-900 px-8 py-4 rounded-lg font-bold text-lg hover:bg-blue-50 transition">Open ROI Calculator</Link>
-          </div>
-        </div>
-      </section>
+      <CtaBand heading="See where you stand in about three minutes." body="The free score gives you a read on all 8 dimensions and your top three priorities. The full assessment goes deeper and ends with ranked use cases and a 90-day roadmap." reversal="Free. No call required to see your score." />
     </main>
   );
 }

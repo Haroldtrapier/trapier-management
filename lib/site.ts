@@ -1,17 +1,32 @@
-export const SITE = {
-  name: "Trapier Management LLC",
-  shortName: "Trapier Management",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://trapiermanagement.com",
-  email: "info@trapiermanagement.com",
-  cage: "12LN8",
-  location: "Charlotte, North Carolina",
-  description:
-    "Service-Disabled Veteran-Owned Small Business (SDVOSB) delivering AI transformation, AI maturity assessments, and government contracting intelligence. CAGE Code: 12LN8",
-};
+// Single source for company facts. Every value here is either confirmed by Harold
+// or a marked {{placeholder}}. Do not add a fact without a source.
+export const site = {
+  name: 'Trapier Management',
+  legalName: 'Trapier Management LLC',
+  url: 'https://trapmanagement.org',
+  email: 'info@trapiermanagement.com',
+  founder: 'Harold A. Trapier',
+  founderTitle: 'Founder and CEO',
+  cage: '12LN8',
+  uei: 'L6BAD35CZS74',
+  certification: 'SBA-certified Service-Disabled Veteran-Owned Small Business (SDVOSB)',
+  // Confirmed by SAM.gov activation notice, 2026-11-27. Next annual renewal 2027-11-24.
+  samStatus: 'Active',
+  psc: ['DA01', 'R408', 'R499', 'U012'],
+  vehicles: 'Open market. No GSA Schedule yet.',
+  platforms: {
+    sturgeon: 'https://sturgeongov.com',
+    govcon: 'https://govconcommandcenter.com',
+  },
+} as const;
 
-export const PRODUCTS = [
-  { slug: "sturgeon-ai", name: "Sturgeon AI", tagline: "GovCon Intelligence" },
-  { slug: "govcon-command-center", name: "GovCon Command Center", tagline: "Daily Opportunity Alerts & Community" },
-  { slug: "harpoon-ai", name: "Harpoon AI", tagline: "Sales Automation" },
-  { slug: "empire-build-lab", name: "Empire Build Lab", tagline: "Custom AI Development" },
-];
+export const primaryCta = { label: 'Get your AI readiness score', href: '/ai-maturity-assessment' } as const;
+
+// Used by the Morgan chat, lead emails, sitemap and metadata. NEXT_PUBLIC_SITE_URL overrides the URL per environment.
+export const SITE = {
+  name: site.legalName,
+  shortName: site.name,
+  url: process.env.NEXT_PUBLIC_SITE_URL || site.url,
+  email: site.email,
+  cage: site.cage,
+} as const;
