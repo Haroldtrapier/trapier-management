@@ -3,8 +3,8 @@ function canonicalOrigin(raw?: string) {
   try {
     const url = new URL(raw || '');
     if (url.protocol === 'https:' && !url.username && !url.password) return url.origin;
-  } catch { /* No override. Use the established public domain. */ }
-  return 'https://trapmanagement.org';
+  } catch { /* No override. Use the approved corporate domain. */ }
+  return 'https://trapiermanagement.org';
 }
 export const site = {
   name: 'Trapier Management',

@@ -4,6 +4,8 @@ Next.js App Router, React and Tailwind CSS. Use Node 24 with npm. Run `npm ci`, 
 
 ## Site
 
+The corporate site uses https://trapiermanagement.org as its canonical address. The contact inbox remains info@trapiermanagement.com. Changing site metadata does not switch DNS or publish a preview.
+
 The About page includes the founder portrait. The Federal buyers page links directly to the PDF in public/. Review it whenever company credentials change. The AI maturity model, eight-question readiness assessment, ROI calculator, contracting services and product pages are available independently. The assessment and calculator work without submitting personal details.
 
 ## Configuration

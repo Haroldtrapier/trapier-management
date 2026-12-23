@@ -12,6 +12,9 @@ for (const [path, html] of pages) test(path + ' renders with valid navigation an
   const canonical = /<link rel="canonical" href="([^"]+)"/.exec(html);
   assert(canonical, path);
   assert.equal(new URL(canonical[1]).pathname, path);
+  if (!process.env.NEXT_PUBLIC_SITE_URL) {
+    assert.equal(new URL(canonical[1]).origin, 'https://trapiermanagement.org', path);
+  }
   for (const [, href] of html.matchAll(/<a\b[^>]*?\bhref="([^"]+)"/g)) {
     if (href.startsWith('mailto:') || href.startsWith('https://')) continue;
     const url = new URL(href, 'https://example.test' + path);
@@ -19,6 +22,15 @@ for (const [path, html] of pages) test(path + ' renders with valid navigation an
     assert(pages.has(dest) || existsSync('public' + dest), path + ' links to ' + href);
     if (url.hash) assert(pages.get(dest).includes('id="' + url.hash.slice(1) + '"'), href);
   }
+});
+test('the corporate website and the email inbox use separate domains', () => {
+  const home = output('/');
+  const schema = Array.from(home.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g),
+    match => JSON.parse(match[1])).find(item => item['@type'] === 'Organization');
+  assert.ok(schema);
+  if (!process.env.NEXT_PUBLIC_SITE_URL) assert.equal(schema.url, 'https://trapiermanagement.org');
+  assert.equal(schema.email, 'info@trapiermanagement.com');
+  assert.match(pages.get('/contact'), /href="mailto:info@trapiermanagement\.com"/);
 });
 test('founder portrait and federal capability statement', () => {
   for (const [path, html] of pages) {
