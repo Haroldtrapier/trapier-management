@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/federal' },
 };
 
-const cta = { label: 'Request our capability statement', href: '/contact?topic=federal' };
+const cta = { label: 'Request our capability statement', href: '/contact?topic=federal&source=federal' };
 
 const competencies = [
   { icon: 'compass' as const, t: 'AI readiness assessments', b: 'Scored assessments on the Trapier AI Maturity Model with ranked use cases and a roadmap leadership can act on.' },
@@ -49,7 +49,7 @@ export default function FederalPage() {
           </p>
           <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
             <a href="/Trapier-Management-Capability-Statement.pdf" download className="btn-lg btn-primary">Download capabilities (PDF)<Icon name="file" className="h-5 w-5 shrink-0" /></a>
-            <Link href="/contact?topic=teaming" className="btn-lg btn-secondary">Discuss teaming</Link>
+            <Link href="/contact?topic=teaming&source=federal" className="btn-lg btn-secondary">Discuss teaming</Link>
           </div>
         </div>
       </section>
@@ -127,7 +127,7 @@ export default function FederalPage() {
             <p className="body-2 mt-6 text-ink-secondary">If your pursuit needs SDVOSB participation and real AI capability, talk to us before the RFP drops. We can support capture, shape the technical approach, and own a defined scope of the work.</p>
           </div>
           <div className="lg:col-span-4 lg:col-start-9" data-reveal>
-            <Link href="/contact?topic=teaming" className="btn-lg btn-secondary w-full">Start a teaming conversation<Icon name="users" className="h-5 w-5" /></Link>
+            <Link href="/contact?topic=teaming&source=federal" className="btn-lg btn-secondary w-full">Start a teaming conversation<Icon name="users" className="h-5 w-5" /></Link>
           </div>
         </div>
       </section>

@@ -5,11 +5,13 @@ import { useState, useRef, useEffect } from 'react';
 import Icon from '@/components/Icon';
 import { useDirectSend } from '@/components/DeliveryMode';
 import LeadFallback, { submitLead } from '@/components/LeadFallback';
-import { dimensions, industries, MAX, levelFor } from '@/lib/lead-forms';
+import { dimensions, industries, MAX, levelFor, leadSource, leadSourceLabel } from '@/lib/lead-forms';
 
 export default function AIMaturityAssessment() {
   const directSend = useDirectSend();
   const [current, setCurrent] = useState(0);
+  const [source, setSource] = useState<string | null>(null);
+  useEffect(() => { setSource(leadSource(new URLSearchParams(window.location.search).get('source'))); }, []);
   const [answers, setAnswers] = useState<number[]>([]);
   const [form, setForm] = useState({ name: '', email: '', company: '', industry: '', phone: '' });
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error' | 'invalid' | 'draft'>('idle');
@@ -57,6 +59,7 @@ export default function AIMaturityAssessment() {
   const breakdown = dimensions.map((d, i) => ({ dimension: d.name, score: answers[i] }));
   const draft = [
     'Please contact me about an AI strategy session.',
+    source ? 'Inquiry source: ' + leadSourceLabel(source) : '',
     form.name, form.email, form.company, form.industry, form.phone,
     'AI readiness score: ' + total + '/' + MAX + ' (' + result.level + ')',
     ...breakdown.map(b => b.dimension + ': ' + b.score + '/5'),
@@ -67,7 +70,7 @@ export default function AIMaturityAssessment() {
     if (status === 'sending') return;
     if (!directSend) { setStatus('draft'); return; }
     setStatus('sending');
-    const outcome = await submitLead('/api/assessment', { ...form, breakdown });
+    const outcome = await submitLead('/api/assessment', { ...form, breakdown, source });
     setStatus(outcome);
   };
 

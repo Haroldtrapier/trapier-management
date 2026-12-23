@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/government-contracting' },
 };
 
-const cta = { label: 'Talk about your next bid', href: '/contact?topic=govcon' };
+const cta = { label: 'Talk about your next bid', href: '/contact?topic=govcon&source=govcon' };
 
 const services = [
   {
@@ -126,7 +126,7 @@ export default function GovernmentContractingPage() {
               <p className="body-3 mt-4 flex-1 text-ink-secondary">Federal opportunity intelligence that finds work that fits your company and helps you decide what is worth bidding.</p>
               <span className="body-4 mt-8 inline-flex items-center gap-2 font-semibold text-ink">Visit Sturgeon AI<Icon name="arrow-up-right" className="h-4 w-4" /><span className="sr-only">(opens in a new tab)</span></span>
             </a>
-            <Link href="/contact?topic=capture-desk" className="group flex flex-col rounded-2xl border border-line bg-surface-raised p-8 transition-colors duration-300 ease-brand hover:border-line-strong" data-reveal>
+            <Link href="/contact?topic=capture-desk&source=capture-desk" className="group flex flex-col rounded-2xl border border-line bg-surface-raised p-8 transition-colors duration-300 ease-brand hover:border-line-strong" data-reveal>
               <p className="caption-2 text-ink-accent">Decide and respond</p>
               <h3 className="heading-4 mt-4 text-ink">Capture Desk</h3>
               <p className="body-3 mt-4 flex-1 text-ink-secondary">Hands-on help qualifying an opportunity, making the bid or no-bid call, and getting a compliant response out the door.</p>

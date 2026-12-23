@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import Anthropic from '@anthropic-ai/sdk';
 import { MORGAN_SYSTEM_PROMPT, siteGuide } from '@/lib/morgan-prompt';
+import { readBoundedJSON } from '@/lib/request-json';
 
 export const runtime = 'nodejs';
 
@@ -24,12 +25,14 @@ function rateLimited(ip: string) {
 }
 
 export async function POST(request: NextRequest) {
-  if (Number(request.headers.get('content-length')) > 128_000) {
-    return NextResponse.json({ error: 'Message too long.' }, { status: 413 });
-  }
+  const parsed = await readBoundedJSON(request, 128_000);
+  if (!parsed.ok) return NextResponse.json(
+    { error: parsed.status === 413 ? 'Message too long.' : 'Please send a valid question.' },
+    { status: parsed.status },
+  );
   let history: ChatMessage[];
   try {
-    const { messages } = await request.json();
+    const { messages } = parsed.data as { messages?: unknown };
     if (!Array.isArray(messages)) throw new Error();
     history = messages.slice(-MAX_HISTORY).map((m) => {
       if ((m?.role !== 'user' && m?.role !== 'assistant') || typeof m.content !== 'string'

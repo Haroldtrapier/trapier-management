@@ -1,5 +1,5 @@
 import { contactInfo, deliver, invalid, line, readLead } from '@/lib/mail';
-import { topics } from '@/lib/lead-forms';
+import { topics, leadSourceLabel } from '@/lib/lead-forms';
 
 export async function POST(request: Request) {
   const data = await readLead(request);
@@ -14,6 +14,7 @@ export async function POST(request: Request) {
 
   return deliver('contact', 'Website inquiry - ' + (topic?.label || 'General'), {
     ...contact,
+    'Inquiry source': leadSourceLabel(data.source),
     Topic: topic?.label || 'General',
     'Readiness score': score ? score + '%' : 'Not provided',
     Message: message,

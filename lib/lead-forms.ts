@@ -133,3 +133,30 @@ export const industries = ['Construction', 'Retail', 'Hospitality', 'Insurance',
 export function validEmail(value: string) {
   return value.length <= 254 && /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i.test(value);
 }
+
+// Shared server-side check: a webhook alone cannot tell a visitor that
+// their inquiry was accepted for delivery to the business inbox.
+export function mailSenderConfigured(user?: string, appPassword?: string): boolean {
+  return Boolean(user?.trim() && validEmail(user.trim()) && appPassword?.replace(/\s/g, ''));
+}
+
+// Only fixed internal journey labels are accepted. No URL, referrer or personal
+// data is captured for attribution; unrecognized input is treated as direct.
+const leadSources = {
+  enterprise: 'Enterprise AI',
+  federal: 'Federal buyers and teaming',
+  govcon: 'Government contracting',
+  sturgeon: 'Sturgeon AI',
+  'govcon-academy': 'GovCon Command Center',
+  'capture-desk': 'Capture Desk',
+  harpoon: 'Harpoon AI',
+  'empire-build-lab': 'Empire Build Lab',
+} as const;
+
+export function leadSource(value: unknown): keyof typeof leadSources | null {
+  return typeof value === 'string' && Object.hasOwn(leadSources, value) ? value as keyof typeof leadSources : null;
+}
+export function leadSourceLabel(value: unknown): string {
+  const source = leadSource(value);
+  return source ? leadSources[source] : 'Direct or unspecified';
+}

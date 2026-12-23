@@ -5,7 +5,7 @@ import { site } from '@/lib/site';
 
 export async function submitLead(path: '/api/contact' | '/api/assessment', payload: object) {
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 20000);
+  const timeout = setTimeout(() => controller.abort(), 40000);
   try {
     const response = await fetch(path, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
