@@ -15,11 +15,22 @@ const destinations = new Map([
   ['/ai-maturity-model', 'AI maturity model'],
   ['/roi-calculator', 'ROI calculator'],
   ['/about', 'About us'],
+  ['/enterprise', 'Enterprise AI'],
+  ['/products/sturgeon-ai', 'Sturgeon AI'],
+  ['/products/govcon-command-center', 'GovCon Command Center'],
+  ['/products/harpoon-ai', 'Harpoon AI'],
+  ['/products/empire-build-lab', 'Empire Build Lab'],
+  ['/contact?topic=assessment', 'Request a strategy session'],
+  ['/contact?topic=capture-desk&source=capture-desk', 'Contact Capture Desk'],
+  ['/contact?topic=teaming&source=federal', 'Discuss teaming'],
+  ['/contact?topic=govcon&source=sturgeon', 'Request a walkthrough'],
 ]);
+
+const questions = ['Which product fits my needs?', 'How can Capture Desk help?', 'What does my score mean?'];
 
 // Never render model-generated HTML or link to arbitrary model-generated URLs.
 function Reply({ text, close }: { text: string; close: () => void }) {
-  return <>{text.split(/(\/[a-z][a-z-]*|[\w.+-]+@[\w-]+\.[a-z]+)/gi).map((part, i) => {
+  return <>{text.split(/(?<!\S)(\/[a-z][a-z0-9/?=&-]*|[\w.+-]+@[\w-]+\.[a-z]+)(?=$|\s|[.,!;:](?=\s|$))/gi).map((part, i) => {
     const label = destinations.get(part);
     const style = 'font-semibold text-ink-accent underline underline-offset-4';
     if (label) return <Link key={i} href={part} className={style} onClick={close}>{label}</Link>;
@@ -40,15 +51,13 @@ export default function MorganChatWidget() {
     if (log.current) log.current.scrollTop = log.current.scrollHeight;
   }, [messages, pending]);
 
-  async function send(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const question = input.current?.value.trim();
+  async function send(question: string) {
     if (!question || pending) return;
     const history: Message[] = [...messages, { role: 'user', content: question }];
     setMessages(history);
     setPending(true);
     if (input.current) {
-      input.current.value = '';
+      if (input.current.value.trim() === question) input.current.value = '';
       input.current.focus();
     }
     const controller = new AbortController();
@@ -103,14 +112,24 @@ export default function MorganChatWidget() {
           </button>
         </header>
         <div ref={log} className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4">
-          <p className="body-4 text-ink-secondary">Where would you like to start? Choose a page or ask about our services.</p>
-          <nav className="my-4" aria-label="Morgan quick links">
+          <p className="body-4 text-ink-secondary">Choose a page or ask about our services.</p>
+          <nav className="my-3 grid grid-cols-2 gap-1" aria-label="Morgan quick links">
             {Array.from(destinations).slice(0, 4).map(([href, label]) => (
               <Link key={href} href={href} onClick={close} className="flex min-h-11 items-center justify-between gap-2 rounded-lg px-2 text-sm font-semibold hover:bg-surface-raised">
-                {label}<Icon name="arrow-right" className="h-4 w-4 text-ink-accent" />
+                {label}<Icon name="arrow-right" className="h-4 w-4 shrink-0 text-ink-accent" />
               </Link>
             ))}
           </nav>
+          {!messages.length && (
+            <div className="space-y-1" aria-label="Suggested questions" role="group">
+              {questions.map(question => (
+                <button key={question} type="button" onClick={() => send(question)}
+                  className="block min-h-10 rounded-xl border border-line-strong px-3 py-2 text-left text-sm text-ink-accent hover:bg-surface-raised">
+                  {question}
+                </button>
+              ))}
+            </div>
+          )}
           <div role="log" aria-label="Conversation" className="space-y-4">
             {messages.map((message, i) => (
               <div key={i} className={message.role === 'user' ? 'ml-6 rounded-xl bg-navy-800 p-3' : 'mr-3'}>
@@ -125,7 +144,7 @@ export default function MorganChatWidget() {
           </div>
           <p role="status" className="body-4 mt-2 text-ink-muted">{pending && 'Looking up your question…'}</p>
         </div>
-        <form onSubmit={send} className="shrink-0 border-t border-line-strong p-3">
+        <form onSubmit={event => { event.preventDefault(); void send(input.current?.value.trim() ?? ''); }} className="shrink-0 border-t border-line-strong p-3">
           <p id="morgan-notice" className="caption-3 mb-2 text-ink-secondary">
             AI may process messages. Leave out sensitive details.{' '}
             <Link href="/privacy" className="underline underline-offset-2" onClick={close}>Privacy</Link>
