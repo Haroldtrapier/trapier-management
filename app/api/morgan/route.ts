@@ -4,7 +4,7 @@ import { MORGAN_SYSTEM_PROMPT, siteGuide } from '@/lib/morgan-prompt';
 
 export const runtime = 'nodejs';
 
-const MODEL = process.env.MORGAN_MODEL || 'claude-opus-5-5';
+const MODEL = process.env.MORGAN_MODEL?.trim() || 'claude-opus-5-5';
 const MAX_HISTORY = 12;
 const MAX_MESSAGE_CHARS = 2000;
 type ChatMessage = { role: 'user' | 'assistant'; content: string };
@@ -46,25 +46,41 @@ export async function POST(request: NextRequest) {
     mode: 'guide',
     reply: siteGuide(history[history.length - 1].content),
   });
-  if (!process.env.ANTHROPIC_API_KEY) return guide();
+  const apiKey = process.env.ANTHROPIC_API_KEY?.trim();
+  if (!apiKey) return guide();
   const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
   if (rateLimited(ip)) return guide();
 
   try {
-    const client = new Anthropic({ timeout: 9000, maxRetries: 0 });
+    const client = new Anthropic({ apiKey, timeout: 10500, maxRetries: 0 });
     const response = await client.messages.create({
       model: MODEL,
       max_tokens: 600,
       system: MORGAN_SYSTEM_PROMPT,
       messages: history,
     });
-    if (response.stop_reason !== 'end_turn') return guide();
+    if (response.stop_reason !== 'end_turn') {
+      console.warn('Morgan incomplete response', response.stop_reason === 'max_tokens' ? 'length' : 'other');
+      return guide();
+    }
     const reply = response.content.map((part) => part.type === 'text' ? part.text : '').join('\n').trim();
-    if (!reply || reply.length > MAX_MESSAGE_CHARS) return guide();
+    if (!reply || reply.length > MAX_MESSAGE_CHARS) {
+      console.warn('Morgan unavailable: unexpected response length');
+      return guide();
+    }
     return NextResponse.json({ mode: 'ai', reply });
-  } catch {
-    // Avoid logging user messages or provider errors containing request details.
-    console.warn('Morgan switched to the site guide.');
+  } catch (error) {
+    // Only locally defined categories and HTTP status codes enter logs.
+    const status = error instanceof Anthropic.APIError ? error.status : undefined;
+    const detail = error instanceof Error ? error.message : '';
+    const reason = /credit balance|billing|payment|purchase credits|funds/i.test(detail) ? 'billing'
+      : /model.*(not found|not available|unsupported|access|exist|invalid)|invalid model/i.test(detail) ? 'model'
+      : status === 401 ? 'authentication'
+      : status === 403 ? 'permission'
+      : status === 429 ? 'rate-limited'
+      : error instanceof Anthropic.APIConnectionError ? 'network'
+      : 'provider';
+    console.warn('Morgan fallback', reason, status ?? 'no-response');
     return guide();
   }
 }

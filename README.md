@@ -10,7 +10,7 @@ The home and About pages use the same founder portrait. The Federal buyers page 
 
 Keep secrets in the deployment environment. Never commit local environment files. Redeploy after changing environment variables. The public URL defaults to the existing domain in lib/site.ts. Set NEXT_PUBLIC_SITE_URL to the verified HTTPS origin if the launch domain changes. Google Analytics runs only on Vercel production with NEXT_PUBLIC_GA_MEASUREMENT_ID configured.
 
-With Gmail credentials or an HTTPS lead webhook, /api/contact and /api/assessment require at least one delivery provider to accept a submission. CONTACT_EMAIL_TO defaults to the company inbox. Logs exclude submission content. With no provider, the forms prepare a draft locally for the visitor to send. Delivery failures preserve the fields and offer draft and copy options. Test with an authorized internal recipient and confirm receipt before advertising automatic delivery.
+With Gmail credentials or an HTTPS lead webhook, /api/contact and /api/assessment require at least one delivery provider to accept a submission. The recipient is fixed to the published company inbox in lib/site.ts. Logs exclude submission content. With no provider, the forms prepare a draft locally for the visitor to send. Delivery failures preserve the fields and offer draft and copy options. Test with an authorized internal recipient and confirm receipt before advertising automatic delivery.
 
 Morgan uses the built-in site guide when no AI service is configured or a request fails. To enable generated replies, configure ANTHROPIC_API_KEY and the approved MORGAN_MODEL in the target environment. Keep real visitor data out of tests.
 

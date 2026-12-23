@@ -37,24 +37,38 @@ export function invalid() {
 }
 
 async function notify(subject: string, fields: Fields) {
-  const user = process.env.GMAIL_USER;
-  const pass = process.env.GMAIL_APP_PASSWORD;
-  if (!user || !pass) return false;
+  const user = process.env.GMAIL_USER?.trim();
+  // Google displays app passwords in groups. Remove copy/paste spaces and line breaks.
+  const pass = process.env.GMAIL_APP_PASSWORD?.replace(/\s/g, '');
+  if (!user || !pass || !validEmail(user)) {
+    console.warn('Mail unavailable: sender configuration');
+    return false;
+  }
 
   const transport = nodemailer.createTransport({
     service: 'gmail', auth: { user, pass },
-    connectionTimeout: 4000, greetingTimeout: 4000, socketTimeout: 6000,
+    connectionTimeout: 9000, greetingTimeout: 6000, socketTimeout: 9000,
     dnsTimeout: 4000,
   });
   try {
     const result = await transport.sendMail({
       from: { name: SITE.shortName + ' Website', address: user },
-      to: process.env.CONTACT_EMAIL_TO || SITE.email,
+      // All inquiries must go to the published Trapier inbox.
+      to: SITE.email,
       replyTo: { name: fields.Name, address: fields.Email },
       subject,
       text: Object.entries(fields).filter(([, value]) => value).map(([label, value]) => label + ': ' + value).join('\n\n'),
     });
-    return result.accepted.length > 0;
+    if (result.accepted.length) return true;
+    console.warn('Mail unavailable: no accepted recipient');
+    return false;
+  } catch (err) {
+    // Do not log error objects, SMTP transcripts, personal data or credentials.
+    const { code, responseCode } = (err || {}) as { code?: string; responseCode?: number };
+    const allowed = ['EAUTH','ETIMEDOUT','EDNS','ECONNECTION','ESOCKET','EENVELOPE','EMESSAGE','ETLS','ECONNRESET','EPROTOCOL'];
+    const reason = code && allowed.includes(code) ? code : 'SMTP_OTHER';
+    console.warn('Mail failure', reason, Number.isInteger(responseCode) ? responseCode : 'no-response');
+    return false;
   } finally {
     transport.close();
   }
