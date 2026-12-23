@@ -1,6 +1,9 @@
-export const metadata = {
-  title: "AI ROI Calculator | Trapier Management",
-  description: "Estimate the annual savings and payback period of AI automation for your business.",
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'AI ROI calculator',
+  description: 'Estimate the value of staff time an AI workflow could free up, then compare it with setup and operating costs.',
+  alternates: { canonical: '/roi-calculator' },
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

@@ -7,11 +7,14 @@ export const metadata: Metadata = { title: 'Privacy policy', alternates: { canon
 export default function Privacy() {
   return (
     <LegalPage title="Privacy policy">
-      <section><h2>What we collect</h2><p>When you use our contact form or readiness score, we collect what you give us: your name, email, organization, phone number, message, and your readiness score if you took it. Our site also uses Google Analytics, which collects standard usage data such as pages visited and device type.</p></section>
-      <section><h2>How we use it</h2><p>We use your details to reply to you and to understand how people use the site. We do not sell your personal information.</p></section>
-      <section><h2>Who we share it with</h2><p>We share data only with the service providers that run this site and deliver our email, and only as needed to do that.</p></section>
-      <section><h2>Your choices</h2><p>To ask what we hold about you, or to have it deleted, email {site.email}.</p></section>
-      <section><h2>Contact</h2><p>{site.legalName} · {site.email}</p></section>
+      <section><h2>Inquiries and assessments</h2>
+        <p>You can see your AI readiness score and estimate your return on investment without giving us your contact information. The calculators run in your browser. If you choose to write to us from your results, the contact page link can include your score percentage.</p>
+        <p>When you send an inquiry or request a strategy session, we use the details you provide to respond. These may include your name, work email, organization, phone number, industry, message and assessment results. If you prepare a draft in your own email app, you decide whether to send it.</p>
+      </section>
+      <section><h2>Chat with Morgan</h2><p>We process messages and recent conversation history to answer your questions. When the AI service is enabled, we send that information to Anthropic. A built-in guide can also answer common questions. Please leave out sensitive personal details, confidential bids and restricted government information.</p></section>
+      <section><h2>Site operations and analytics</h2><p>Our hosting provider processes technical details such as IP addresses and requested pages to operate and protect the website. When enabled on our public site, Google Analytics uses cookies and collects usage information such as page views and device type. You can manage cookies through your browser settings.</p></section>
+      <section><h2>Sharing</h2><p>We use service providers for hosting, email, inquiry management, chat and analytics. They process information for those functions. We do not sell your personal information.</p></section>
+      <section><h2>Questions and requests</h2><p>To ask what information we hold about you or request deletion, contact {site.legalName} at <a href={`mailto:${site.email}`} className="underline underline-offset-4">{site.email}</a>.</p></section>
     </LegalPage>
   );
 }

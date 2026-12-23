@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Icon from './Icon';
 import { primaryCta } from '@/lib/site';
 
@@ -29,22 +29,26 @@ export function Wordmark({ className = '' }: { className?: string }) {
 export default function Navigation() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') { setOpen(false); toggle.current?.focus(); }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open]);
   useEffect(() => setOpen(false), [pathname]);
 
   const isCurrent = (match: string) => !match.includes('#') && (pathname === match || pathname.startsWith(match + '/'));
 
   return (
-    <header className={`theme-dark sticky top-0 z-50 border-b transition-colors duration-300 ease-brand ${scrolled || open ? 'border-line bg-surface/90 backdrop-blur-md' : 'border-transparent bg-surface'}`}>
+    <header className="theme-dark sticky top-0 z-50 border-b border-line bg-surface/95 backdrop-blur-md" onBlur={(e) => {
+      if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+    }}>
       <nav className="container-page flex h-16 items-center justify-between" aria-label="Main">
-        <Link href="/" className="inline-flex min-h-11 items-center rounded-lg text-ink" aria-label="Trapier Management home">
+        <Link href="/" onClick={() => setOpen(false)} className="inline-flex min-h-11 items-center rounded-lg text-ink" aria-label="Trapier Management home">
           <Wordmark />
         </Link>
 
@@ -66,10 +70,11 @@ export default function Navigation() {
         </div>
 
         <button
+          ref={toggle}
           type="button"
           className="inline-flex h-11 w-11 items-center justify-center rounded-full text-ink hover:bg-surface-sunken xl:hidden"
           aria-expanded={open}
-          aria-controls="mobile-menu"
+          aria-controls={open ? 'mobile-menu' : undefined}
           aria-label={open ? 'Close menu' : 'Open menu'}
           onClick={() => setOpen((v) => !v)}
         >
@@ -78,7 +83,7 @@ export default function Navigation() {
       </nav>
 
       {open && (
-        <div id="mobile-menu" className="border-t border-line bg-surface xl:hidden">
+        <div id="mobile-menu" className="max-h-[calc(100dvh-65px)] overflow-y-auto border-t border-line bg-surface xl:hidden">
           <ul className="container-page flex flex-col py-4">
             {links.map((l) => (
               <li key={l.href}>

@@ -4,4 +4,4 @@ export const metadata: Metadata = {
   description: 'Contact Trapier Management about AI assessments, AI systems, training, federal capability statements or teaming.',
   alternates: { canonical: '/contact' },
 };
-export default function Layout({ children }: { children: React.ReactNode }) { return children; }
+export { default } from '@/components/LeadLayout';

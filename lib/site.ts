@@ -1,9 +1,15 @@
-// Single source for company facts. Every value here is either confirmed by Harold
-// or a marked {{placeholder}}. Do not add a fact without a source.
+// Keep one canonical origin across structured data, page metadata and discovery routes.
+function canonicalOrigin(raw?: string) {
+  try {
+    const url = new URL(raw || '');
+    if (url.protocol === 'https:' && !url.username && !url.password) return url.origin;
+  } catch { /* No override. Use the established public domain. */ }
+  return 'https://trapmanagement.org';
+}
 export const site = {
   name: 'Trapier Management',
   legalName: 'Trapier Management LLC',
-  url: 'https://trapmanagement.org',
+  url: canonicalOrigin(process.env.NEXT_PUBLIC_SITE_URL),
   email: 'info@trapiermanagement.com',
   founder: 'Harold A. Trapier',
   founderTitle: 'Founder and CEO',
@@ -26,7 +32,7 @@ export const primaryCta = { label: 'Get your AI readiness score', href: '/ai-mat
 export const SITE = {
   name: site.legalName,
   shortName: site.name,
-  url: process.env.NEXT_PUBLIC_SITE_URL || site.url,
+  url: site.url,
   email: site.email,
   cage: site.cage,
 } as const;

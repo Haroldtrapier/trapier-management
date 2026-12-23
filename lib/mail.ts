@@ -1,51 +1,90 @@
-import nodemailer from "nodemailer";
-import { SITE } from "./site";
+import nodemailer from 'nodemailer';
+import { NextResponse } from 'next/server';
+import { SITE } from './site';
+import { validEmail } from './lead-forms';
 
-export function escapeHtml(value: unknown): string {
-  return String(value ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
+type Fields = Record<string, string>;
+type Data = Record<string, unknown>;
+
+export async function readLead(request: Request): Promise<Data | null> {
+  if (request.headers.get('content-type')?.split(';')[0].trim() !== 'application/json') return null;
+  if (Number(request.headers.get('content-length')) > 32768) return null;
+  try {
+    const body = await request.text();
+    if (body.length > 32768) return null;
+    const data = JSON.parse(body);
+    return data && typeof data === 'object' && !Array.isArray(data) ? data : null;
+  } catch {
+    return null;
+  }
 }
 
-export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+export function line(value: unknown, limit: number) {
+  return typeof value === 'string' && value.length <= limit && !/[\r\n\0]/.test(value) ? value.trim() : '';
+}
 
-/** Sends a notification email to the site inbox. Returns false (and logs) when mail isn't configured. */
-export async function notify(subject: string, fields: Record<string, unknown>, replyTo?: string): Promise<boolean> {
+export function contactInfo(data: Data) {
+  const Name = line(data.name, 120);
+  const Email = line(data.email, 254);
+  const Company = line(data.company, 160);
+  const Phone = line(data.phone, 40);
+  if (!Name || !validEmail(Email) || (data.company && !Company) || (data.phone && !Phone)) return null;
+  return { Name, Email, Company, Phone };
+}
+
+export function invalid() {
+  return NextResponse.json({ error: 'Review the form fields and try again.' }, { status: 400 });
+}
+
+async function notify(subject: string, fields: Fields) {
   const user = process.env.GMAIL_USER;
   const pass = process.env.GMAIL_APP_PASSWORD;
-  const to = process.env.CONTACT_EMAIL_TO || SITE.email;
+  if (!user || !pass) return false;
 
-  if (!user || !pass) {
-    console.log(`[lead] ${subject}`, { ...fields, timestamp: new Date().toISOString() });
-    return false;
-  }
-
-  const rows = Object.entries(fields)
-    .map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;font-weight:600;vertical-align:top">${escapeHtml(k)}</td><td style="padding:4px 0">${escapeHtml(v || "Not provided").replace(/\n/g, "<br>")}</td></tr>`)
-    .join("");
-
-  const transporter = nodemailer.createTransport({ service: "gmail", auth: { user, pass } });
-  await transporter.sendMail({
-    from: `"${SITE.shortName} Website" <${user}>`,
-    to,
-    replyTo,
-    subject,
-    html: `<h2>${escapeHtml(subject)}</h2><table>${rows}</table><hr><p><small>Submitted ${new Date().toISOString()}</small></p>`,
+  const transport = nodemailer.createTransport({
+    service: 'gmail', auth: { user, pass },
+    connectionTimeout: 4000, greetingTimeout: 4000, socketTimeout: 6000,
+    dnsTimeout: 4000,
   });
-  return true;
+  try {
+    const result = await transport.sendMail({
+      from: { name: SITE.shortName + ' Website', address: user },
+      to: process.env.CONTACT_EMAIL_TO || SITE.email,
+      replyTo: { name: fields.Name, address: fields.Email },
+      subject,
+      text: Object.entries(fields).filter(([, value]) => value).map(([label, value]) => label + ': ' + value).join('\n\n'),
+    });
+    return result.accepted.length > 0;
+  } finally {
+    transport.close();
+  }
 }
 
-/** Optional: forward leads to an n8n / CRM webhook. */
-export async function forwardToWebhook(payload: Record<string, unknown>) {
+async function forwardToWebhook(payload: Data) {
   const url = process.env.LEAD_WEBHOOK_URL;
-  if (!url) return;
-  try {
-    const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
-    if (!res.ok) console.error(`Lead webhook returned ${res.status} ${res.statusText}`);
-  } catch (err) {
-    console.error("Lead webhook failed:", err);
+  if (!url || !url.startsWith('https://')) return false;
+  const response = await fetch(url, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload), signal: AbortSignal.timeout(6000),
+    cache: 'no-store', redirect: 'error',
+  });
+  return response.ok;
+}
+
+// Wait for both routes so serverless shutdown cannot interrupt the slower one.
+// Never expose submitted fields, credentials or provider errors in logs.
+export async function deliver(type: 'contact' | 'assessment', subject: string, fields: Fields, breakdown?: Data[]) {
+  const results = await Promise.allSettled([
+    notify(subject, fields),
+    forwardToWebhook({ type, ...fields, breakdown }),
+  ]);
+  const [mail, webhook] = results.map(r => r.status === 'fulfilled' && r.value === true);
+  if (!mail && !webhook) {
+    console.warn('No lead delivery confirmed', type);
+    return NextResponse.json({ error: 'Delivery could not be confirmed.' }, { status: 503 });
   }
+  if ((!mail && process.env.GMAIL_USER) || (!webhook && process.env.LEAD_WEBHOOK_URL)) {
+    console.warn('One lead delivery channel failed', type, mail ? 'webhook' : 'email');
+  }
+  return NextResponse.json({ success: true });
 }

@@ -1,8 +1,9 @@
-import type { Metadata } from 'next';
 import Icon from '@/components/Icon';
+import type { Metadata } from 'next';
+import FounderPortrait from '@/components/FounderPortrait';
 import CtaBand from '@/components/CtaBand';
 import Link from 'next/link';
-import { primaryCta, site } from '@/lib/site';
+import { site } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'About',
@@ -12,9 +13,9 @@ export const metadata: Metadata = {
 
 const principles = [
   ['Facts before opinions', 'Every claim we make, to you or about you, comes from a real source. If we do not know, we say so.'],
-  ['Measured or not done', 'Every system ships with a target and a way to check it. A feature without a measure is not finished.'],
+  ['Measure results', 'Every system ships with a target and a way to check it. A feature without a measure is not finished.'],
   ['People own the system', 'We train the team that runs the work, and anything customer-facing keeps a human check.'],
-  ['Cut what fails', 'When something misses its target, we stop it, say why, and put the effort where it works.'],
+  ['Change course when needed', 'When something misses its target, we stop it, say why, and put the effort where it works.'],
 ];
 
 export default function AboutPage() {
@@ -22,14 +23,20 @@ export default function AboutPage() {
     <main>
       <section className="theme-dark relative overflow-hidden bg-surface">
         <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
-        <div className="container-page relative py-24 lg:py-32">
-          <p className="eyebrow">About Trapier Management</p>
-          <h1 className="heading-1 mt-6 max-w-4xl text-ink">A veteran-owned firm that builds AI the way missions get run.</h1>
-          <p className="body-1 mt-8 max-w-prose text-ink-secondary">Clear objective. Honest status. Done means it works. We bring that standard to every assessment, every system and every training session.</p>
-          <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
-            <Link href={primaryCta.href} className="btn-lg btn-primary">{primaryCta.label}<Icon name="arrow-right" className="h-5 w-5" /></Link>
-            <p className="body-4 text-ink-muted">Free. Eight questions. Your score on screen.</p>
+        <div id="leadership" className="container-page relative grid scroll-mt-20 items-center gap-12 py-16 lg:grid-cols-12 lg:py-20">
+          <div className="lg:col-span-7">
+            <p className="eyebrow">Leadership</p>
+            <h1 className="heading-1 mt-5 text-ink">{site.founder}</h1>
+            <p className="title-1 mt-4 text-ink-accent">{site.founderTitle}, {site.legalName}</p>
+            <p className="body-2 mt-8 max-w-xl text-ink-secondary">
+              Harold is a service-disabled veteran and entrepreneur. When he first pursued federal work, a mentor showed him how to read a solicitation and recognize what a buyer was asking for.
+            </p>
+            <p className="body-2 mt-5 max-w-xl text-ink-secondary">
+              Before founding Trapier Management, Harold won seven federal contracts worth nearly $6 million through a previous company. Today he leads our AI services and the development of Sturgeon AI and GovCon Command Center.
+            </p>
+            <Link className="btn-lg btn-primary mt-8" href="/contact">Contact the team</Link>
           </div>
+          <div className="lg:col-span-5"><FounderPortrait aboveFold /></div>
         </div>
       </section>
 
@@ -37,10 +44,10 @@ export default function AboutPage() {
         <div className="container-page grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-5" data-reveal>
             <p className="eyebrow">What we do</p>
-            <h2 className="heading-3 mt-4 text-ink">We find where AI pays back, build it, and train your people to run it.</h2>
+            <h2 className="heading-3 mt-4 text-ink">We build AI tools your team can run.</h2>
           </div>
           <div className="space-y-6 lg:col-span-6 lg:col-start-7" data-reveal>
-            <p className="body-2 text-ink-secondary">{site.legalName} is an SBA-certified Service-Disabled Veteran-Owned Small Business. We work with federal agencies and their primes, with traditional industries such as construction, retail, hospitality and insurance, and with small contractors chasing federal work.</p>
+            <p className="body-2 text-ink-secondary">{site.legalName} is an SBA-certified Service-Disabled Veteran-Owned Small Business. We work with federal agencies and their primes, with traditional industries such as construction, retail, hospitality and insurance, and with small businesses competing for government contracts.</p>
             <p className="body-2 text-ink-secondary">Our work starts with the Trapier AI Maturity Model, a scored view across 8 dimensions and 5 levels. From there we build the systems the roadmap calls for and train the people who will own them.</p>
           </div>
         </div>
@@ -61,15 +68,6 @@ export default function AboutPage() {
               </article>
             ))}
           </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container-page max-w-prose" data-reveal>
-          <p className="eyebrow">Leadership</p>
-          <h2 className="heading-3 mt-4 text-ink">{site.founder}</h2>
-          <p className="body-4 mt-2 text-ink-muted">{site.founderTitle}</p>
-          <p className="body-2 mt-6 text-ink-secondary">Harold is a service-disabled veteran. Before founding Trapier, he won seven federal contracts, worth close to $6M, with a previous company. He leads the firm and the development of our GovCon platforms, Sturgeon AI and GovCon Command Center.</p>
         </div>
       </section>
 

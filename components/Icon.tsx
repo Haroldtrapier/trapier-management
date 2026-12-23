@@ -1,7 +1,7 @@
 // One icon family, one stroke weight (1.5), drawn in the Phosphor regular style.
 type Name = 'arrow-right' | 'arrow-up-right' | 'check' | 'shield' | 'compass' | 'cpu' | 'graduation' | 'chart' | 'users' | 'building' | 'target' | 'file' | 'plus' | 'list' | 'x' | 'flag' | 'search' | 'scale' | 'send';
 
-const paths: Record<Name, JSX.Element> = {
+const paths: Record<Name, React.ReactElement> = {
   'arrow-right': <path d="M4 12h16m-6-6 6 6-6 6" />,
   'arrow-up-right': <path d="M7 17 17 7M8 7h9v9" />,
   check: <path d="m5 12.5 4.5 4.5L19 7.5" />,

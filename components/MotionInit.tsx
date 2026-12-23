@@ -7,7 +7,7 @@ import { usePathname } from 'next/navigation';
 export default function MotionInit() {
   const pathname = usePathname();
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const root = document.documentElement;
     const els = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]:not(.is-in)'));
     // Anything already on screen shows at once, so nothing above the fold flickers.
@@ -17,7 +17,7 @@ export default function MotionInit() {
       entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -10% 0px' });
     els.forEach((el) => { if (!el.classList.contains('is-in')) io.observe(el); });
-    return () => io.disconnect();
+    return () => { io.disconnect(); root.classList.remove('motion'); };
   }, [pathname]);
   return null;
 }

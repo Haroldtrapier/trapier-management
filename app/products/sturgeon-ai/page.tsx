@@ -1,80 +1,36 @@
-import Link from "next/link";
+import type { Metadata } from 'next';
+import { site } from '@/lib/site';
+import ProductOverview from '../ProductOverview';
 
-export const metadata = {
-  title: "Sturgeon AI - Government Contracting Intelligence | Trapier Management",
-  description: "AI that finds, qualifies, and helps you win federal contracts.",
+export const metadata: Metadata = {
+  title: 'Sturgeon AI for government contractors',
+  description: 'Find federal opportunities that fit your business, research the buyer and organize a bid decision with Sturgeon AI.',
+  alternates: { canonical: '/products/sturgeon-ai' },
 };
 
 export default function SturgeonAI() {
   return (
-    <main className="min-h-screen">
-      <section className="bg-gradient-to-r from-blue-900 to-cyan-900 text-white py-20">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="max-w-3xl">
-            <div className="inline-block bg-blue-600 px-4 py-2 rounded-full text-sm font-bold mb-4">
-              GOVERNMENT CONTRACTING INTELLIGENCE
-            </div>
-            <h1 className="text-5xl md:text-6xl font-bold mb-6">Sturgeon AI</h1>
-            <p className="text-2xl text-blue-100 mb-8">
-              Stop missing federal opportunities. AI finds, qualifies, and helps you win government contracts.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Link href="/contact" className="bg-yellow-500 text-gray-900 px-8 py-4 rounded-lg font-bold text-lg hover:bg-yellow-400 transition text-center">
-                Request Demo
-              </Link>
-              <Link href="/ai-maturity-assessment" className="bg-white/10 border border-white text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-white/20 transition text-center">
-                Free Assessment
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section className="py-16 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12">The Federal Contracting Challenge</h2>
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="bg-white p-6 rounded-lg shadow">
-              <div className="text-red-600 font-bold mb-2">❌ Opportunity Overload</div>
-              <p className="text-gray-600">SAM.gov posts 500+ opportunities daily. Finding the right ones is like finding needles in haystacks.</p>
-            </div>
-            <div className="bg-white p-6 rounded-lg shadow">
-              <div className="text-red-600 font-bold mb-2">❌ Manual Research Hell</div>
-              <p className="text-gray-600">Hours researching agencies, past awards, pricing, and compliance requirements for each RFP.</p>
-            </div>
-            <div className="bg-white p-6 rounded-lg shadow">
-              <div className="text-red-600 font-bold mb-2">❌ Proposal Burnout</div>
-              <p className="text-gray-600">Writing proposals from scratch. Teams work nights and weekends to meet deadlines.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section className="py-16">
-        <div className="max-w-7xl mx-auto px-4">
-          <h2 className="text-4xl font-bold text-center mb-12">How Sturgeon AI Works</h2>
-          <div className="grid md:grid-cols-2 gap-8">
-            <div className="bg-white p-8 rounded-xl shadow-lg">
-              <h3 className="text-2xl font-bold mb-3">Smart Opportunity Matching</h3>
-              <p className="text-gray-600 mb-4">
-                AI monitors SAM.gov 24/7. Instantly notifies you of opportunities matching your capabilities.
-              </p>
-            </div>
-            <div className="bg-white p-8 rounded-xl shadow-lg">
-              <h3 className="text-2xl font-bold mb-3">Competitive Intelligence</h3>
-              <p className="text-gray-600 mb-4">
-                Know your competition before you bid. AI analyzes past awards and pricing trends.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section className="py-20 bg-gradient-to-r from-blue-900 to-cyan-900 text-white">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <h2 className="text-4xl font-bold mb-6">Stop Leaving Money on the Table</h2>
-          <Link href="/contact" className="inline-block bg-yellow-500 text-gray-900 px-8 py-4 rounded-lg font-bold text-lg hover:bg-yellow-400 transition">
-            Request Demo
-          </Link>
-        </div>
-      </section>
-    </main>
+    <ProductOverview
+      title="Sturgeon AI"
+      category="Federal opportunity research"
+      introduction="Find federal contracts that fit your business and check the requirements before you spend time writing a proposal."
+      action={{ label: 'Visit Sturgeon AI', href: site.platforms.sturgeon }}
+      secondary={{ label: 'Request a walkthrough', href: '/contact?topic=govcon' }}
+      example={{
+        heading: 'Should we bid on a laptop order?',
+        details: [
+          ['Requirement', 'The agency needs 120 laptops delivered within 30 days.'],
+          ['Open question', 'The distributor confirmed the price but has yet to confirm available stock.'],
+          ['Bid decision', 'Hold the bid until the supplier confirms inventory and a delivery date in writing.'],
+        ],
+      }}
+      stepsTitle="How to work through your shortlist"
+      steps={[
+        ['Find potential matches', 'Use your capabilities, industry codes and service area to narrow the list. Save promising opportunities for review.'],
+        ['Check the fit', 'Review the buyer, past awards and solicitation. Identify any gaps in eligibility, experience or delivery capacity.'],
+        ['Prepare your response', 'Track deadlines, organize requirements and draft proposal sections. Check each answer against the latest solicitation and amendments.'],
+      ]}
+      related={{ label: 'Explore hands-on bid support', href: '/government-contracting' }}
+    />
   );
 }

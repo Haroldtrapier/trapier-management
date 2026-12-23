@@ -21,8 +21,8 @@ const competencies = [
 
 const why = [
   ['Veteran-owned and accountable', 'An SBA-certified SDVOSB led by its founder, a service-disabled veteran.'],
-  ['We build, not just advise', 'The team that writes the roadmap also builds and tests the systems in it.'],
-  ['Measured from day one', 'Every system ships with evals and a value target, so status reports are facts, not opinions.'],
+  ['One team from planning to delivery', 'The team that writes the roadmap also builds and tests the systems in it.'],
+  ['Measured from day one', 'We agree on targets and test cases with the customer before implementation.'],
 ];
 
 export default function FederalPage() {
@@ -39,17 +39,17 @@ export default function FederalPage() {
 
   return (
     <main>
-      <section className="theme-dark relative overflow-hidden bg-surface">
+      <section id="capabilities" className="theme-dark relative scroll-mt-16 overflow-hidden bg-surface">
         <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
         <div className="container-page relative py-24 lg:py-32">
           <p className="eyebrow flex items-center gap-2"><Icon name="flag" className="h-4 w-4" />For federal buyers and primes</p>
-          <h1 className="heading-1 mt-6 max-w-4xl text-ink">An AI partner built for federal work.</h1>
+          <h1 className="heading-1 mt-6 max-w-4xl text-ink">AI services for federal teams.</h1>
           <p className="body-1 mt-8 max-w-prose text-ink-secondary">
-            Trapier Management is a registered federal contractor and an SBA-certified service-disabled veteran-owned small business. We assess, build and train for AI work, and we team with primes that need SDVOSB participation.
+            We help agencies and prime contractors assess AI readiness, automate workflows and train staff. Trapier Management is an SBA-certified Service-Disabled Veteran-Owned Small Business.
           </p>
           <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
-            <Link href={cta.href} className="btn-lg btn-primary">{cta.label}<Icon name="file" className="h-5 w-5" /></Link>
-            <p className="body-4 text-ink-muted">Sent by email. No obligation.</p>
+            <a href="/Trapier-Management-Capability-Statement.pdf" download className="btn-lg btn-primary">Download capabilities (PDF)<Icon name="file" className="h-5 w-5 shrink-0" /></a>
+            <Link href="/contact?topic=teaming" className="btn-lg btn-secondary">Discuss teaming</Link>
           </div>
         </div>
       </section>
@@ -59,7 +59,7 @@ export default function FederalPage() {
           <div className="lg:col-span-4" data-reveal>
             <p className="eyebrow">Capability snapshot</p>
             <h2 className="heading-3 mt-4 text-ink">The facts your market research needs.</h2>
-            <p className="body-3 mt-6 text-ink-secondary">Identifiers appear exactly as registered. Ask for the full capability statement for competencies and contacts in one page.</p>
+            <p className="body-3 mt-6 text-ink-secondary">Use these identifiers to locate our registration and share our capability statement with your acquisition team.</p>
           </div>
           <dl className="divide-y divide-line rounded-2xl border border-line bg-surface-raised lg:col-span-8" data-reveal>
             {rows.map(([k, v]) => (
@@ -113,7 +113,7 @@ export default function FederalPage() {
             <p className="eyebrow">Founder experience</p>
             <h2 className="heading-4 mt-4 text-ink">Before Trapier</h2>
             <p className="body-3 mt-4 text-ink-secondary">
-              Our founder, {site.founder}, won seven federal contracts, worth close to $6M, with a previous company. That work is his experience, not Trapier’s past performance, and we keep the two separate.
+              Our founder, {site.founder}, won seven federal contracts, worth close to $6M, with a previous company. Those awards reflect his prior experience.
             </p>
           </article>
         </div>
@@ -123,7 +123,7 @@ export default function FederalPage() {
         <div className="container-page grid items-center gap-16 lg:grid-cols-12">
           <div className="lg:col-span-7" data-reveal>
             <p className="eyebrow">Teaming</p>
-            <h2 className="heading-3 mt-4 text-ink">Primes: bring us in early.</h2>
+            <h2 className="heading-3 mt-4 text-ink">Bring us in before the RFP.</h2>
             <p className="body-2 mt-6 text-ink-secondary">If your pursuit needs SDVOSB participation and real AI capability, talk to us before the RFP drops. We can support capture, shape the technical approach, and own a defined scope of the work.</p>
           </div>
           <div className="lg:col-span-4 lg:col-start-9" data-reveal>
@@ -132,7 +132,7 @@ export default function FederalPage() {
         </div>
       </section>
 
-      <CtaBand heading="Need SDVOSB AI capability on file?" body="We will send our capability statement with competencies, identifiers and a point of contact on one page." reversal="Sent by email. No obligation." cta={cta} />
+      <CtaBand heading="Prefer an email copy?" body="Request a copy for your vendor records, or ask a question about a specific requirement." reversal="We’ll reply to the address you provide." cta={cta} />
     </main>
   );
 }

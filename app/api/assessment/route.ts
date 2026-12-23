@@ -1,33 +1,29 @@
-import { NextRequest, NextResponse } from "next/server";
-import { EMAIL_RE, forwardToWebhook, notify } from "@/lib/mail";
+import { contactInfo, deliver, invalid, line, readLead } from '@/lib/mail';
+import { dimensions, industries, levelFor, MAX } from '@/lib/lead-forms';
 
-export async function POST(request: NextRequest) {
-  try {
-    const { name, email, company, industry, phone, score, maxScore, level, breakdown } = await request.json();
+export async function POST(request: Request) {
+  const data = await readLead(request);
+  if (!data) return invalid();
+  const contact = contactInfo(data);
+  const industry = line(data.industry, 80);
+  if (!contact?.Company || !industries.includes(industry)) return invalid();
 
-    if (!name || !email || !company) {
-      return NextResponse.json({ error: "Name, email, and company are required" }, { status: 400 });
-    }
-    if (!EMAIL_RE.test(email)) {
-      return NextResponse.json({ error: "Invalid email address" }, { status: 400 });
-    }
-
-    const breakdownText = Array.isArray(breakdown)
-      ? breakdown.map((b: { dimension: string; score: number }) => `${b.dimension}: ${b.score}/5`).join("\n")
-      : "";
-
-    const fields = {
-      Name: name, Email: email, Company: company, Industry: industry, Phone: phone,
-      Score: `${score}/${maxScore}`, Level: level, Breakdown: breakdownText,
-    };
-    await Promise.all([
-      notify(`AI Maturity Assessment: ${company} (${level})`, fields, email),
-      forwardToWebhook({ type: "assessment", ...fields, breakdown }),
-    ]);
-
-    return NextResponse.json({ success: true });
-  } catch (error) {
-    console.error("Assessment submission error:", error);
-    return NextResponse.json({ error: "Failed to process submission" }, { status: 500 });
+  // Recompute the score and level from the eight validated answers.
+  const answers = data.breakdown;
+  if (!Array.isArray(answers) || answers.length !== dimensions.length) return invalid();
+  const breakdown: { dimension: string; score: number }[] = [];
+  for (const [index, { name, options }] of dimensions.entries()) {
+    const answer = answers[index];
+    if (answer?.dimension !== name || !Number.isInteger(answer.score) || answer.score < 0 || answer.score >= options.length) return invalid();
+    breakdown.push({ dimension: name, score: answer.score });
   }
+  const total = breakdown.reduce((sum, answer) => sum + answer.score, 0);
+  const { level } = levelFor(total);
+  return deliver('assessment', 'AI readiness - strategy session request', {
+    ...contact,
+    Industry: industry,
+    Score: total + '/' + MAX,
+    Level: level,
+    Breakdown: breakdown.map(b => b.dimension + ': ' + b.score + '/5').join('\n'),
+  }, breakdown);
 }

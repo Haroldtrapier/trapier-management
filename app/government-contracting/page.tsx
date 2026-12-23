@@ -65,7 +65,7 @@ export default function GovernmentContractingPage() {
             <p className="eyebrow flex items-center gap-2"><Icon name="flag" className="h-4 w-4" />Government contracting</p>
             <h1 className="heading-1 mt-6 max-w-prose text-ink">Compete for government contracts with a plan.</h1>
             <p className="body-1 mt-8 max-w-prose text-ink-secondary">
-              We help small and veteran-owned businesses find the right opportunities, decide what is worth bidding, and get a compliant response out the door. Led by a service-disabled veteran who has won multiple prime federal contracts.
+              We help small and veteran-owned businesses find the right opportunities, decide what is worth bidding, and get a compliant response out the door. Our founder won seven federal contracts through a previous company.
             </p>
             <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
               <Link href={cta.href} className="btn-lg btn-primary">
@@ -115,7 +115,7 @@ export default function GovernmentContractingPage() {
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end" data-reveal>
             <div className="lg:col-span-7">
               <p className="eyebrow">The tools behind it</p>
-              <h2 className="heading-2 mt-4 text-ink">Built by us, used on every engagement.</h2>
+              <h2 className="heading-2 mt-4 text-ink">Choose the support you need.</h2>
             </div>
             <p className="body-2 text-ink-secondary lg:col-span-5">You can use the platforms on your own, or have us run them with you.</p>
           </div>
@@ -132,12 +132,12 @@ export default function GovernmentContractingPage() {
               <p className="body-3 mt-4 flex-1 text-ink-secondary">Hands-on help qualifying an opportunity, making the bid or no-bid call, and getting a compliant response out the door.</p>
               <span className="body-4 mt-8 inline-flex items-center gap-2 font-semibold text-ink">Ask about Capture Desk<Icon name="arrow-right" className="h-4 w-4" /></span>
             </Link>
-            <a href={site.platforms.govcon} target="_blank" rel="noopener noreferrer" className="group flex flex-col rounded-2xl border border-line bg-surface-raised p-8 transition-colors duration-300 ease-brand hover:border-line-strong" data-reveal>
+            <Link href="/products/govcon-command-center" className="group flex flex-col rounded-2xl border border-line bg-surface-raised p-8 transition-colors duration-300 ease-brand hover:border-line-strong" data-reveal>
               <p className="caption-2 text-ink-accent">Learn and get ready</p>
               <h3 className="heading-4 mt-4 text-ink">GovCon Command Center</h3>
               <p className="body-3 mt-4 flex-1 text-ink-secondary">Free training that teaches small businesses how federal buying works and how to compete for it.</p>
-              <span className="body-4 mt-8 inline-flex items-center gap-2 font-semibold text-ink">Visit GovCon Command Center<Icon name="arrow-up-right" className="h-4 w-4" /><span className="sr-only">(opens in a new tab)</span></span>
-            </a>
+              <span className="body-4 mt-8 inline-flex items-center gap-2 font-semibold text-ink">Explore free training<Icon name="arrow-right" className="h-4 w-4" /></span>
+            </Link>
           </div>
         </div>
       </section>
@@ -149,7 +149,7 @@ export default function GovernmentContractingPage() {
             <p className="eyebrow">Who it is for</p>
             <h2 className="heading-3 mt-4 text-ink">Businesses ready to treat government work as a real line of business.</h2>
             <p className="body-3 mt-6 text-ink-secondary">
-              We are government contractors ourselves: a registered federal contractor and an SBA-certified SDVOSB, with an active SAM.gov registration. We use the same tools and process on our own bids.
+              Trapier Management is an SBA-certified SDVOSB with an active SAM.gov registration. We use the same tools and process on our own bids.
             </p>
             <p className="body-3 mt-4 text-ink-secondary">
               Buying for an agency, or a prime looking for an SDVOSB partner?{' '}

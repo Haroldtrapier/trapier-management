@@ -4,11 +4,11 @@ import Icon from '@/components/Icon';
 import Faq, { faqSchema, type FaqItem } from '@/components/Faq';
 import CtaBand from '@/components/CtaBand';
 import MaturityVisual from '@/components/MaturityVisual';
-import Placeholder from '@/components/Placeholder';
+import FounderPortrait from '@/components/FounderPortrait';
 import { primaryCta, site } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Trapier Management | AI that pays back, built by an SDVOSB' },
+  title: { absolute: 'Trapier Management | AI Services & Government Contracting' },
   description: 'We find where AI pays back in your operation, build the systems, and train your people to run them. We also help small and veteran-owned businesses compete for government contracts. Service-disabled veteran-owned. CAGE 12LN8.',
   alternates: { canonical: '/' },
 };
@@ -21,8 +21,8 @@ const steps = [
   },
   {
     n: '02', icon: 'cpu' as const, title: 'Build',
-    body: 'We build the agents, automations and integrations your roadmap calls for, connected to the tools you already run. Nothing ships without test cases, guardrails and logging, because if it cannot be measured, it is not done.',
-    out: ['Working systems, not prototypes', 'Evals and guardrails on every agent', 'Integrations with your current stack'],
+    body: 'We build the agents, automations and integrations your roadmap calls for. We test them on real tasks and flag exceptions for a person to review.',
+    out: ['Tested workflows', 'Quality checks and review points', 'Integrations with your current stack'],
   },
   {
     n: '03', icon: 'graduation' as const, title: 'Train and run',
@@ -38,12 +38,6 @@ const govcon = [
   { icon: 'shield' as const, t: 'Get ready', b: 'SAM.gov, certifications and a capability statement.' },
 ];
 
-const stalls = [
-  ['No business case', 'The project started with a tool, not a problem that costs money.'],
-  ['No workflow map', 'Nobody wrote down how the work actually gets done before automating it.'],
-  ['No owner', 'The pilot worked, then nobody on the team was trained to run it.'],
-];
-
 const audiences = [
   {
     icon: 'flag' as const, title: 'Federal agencies and primes', href: '/federal', link: 'For federal buyers',
@@ -51,7 +45,7 @@ const audiences = [
   },
   {
     icon: 'building' as const, title: 'Traditional industries', href: '/contact?topic=assessment', link: 'Talk about your operation',
-    body: 'Construction, retail, hospitality and insurance teams with real operational problems and no appetite for science projects.',
+    body: 'Construction, retail, hospitality and insurance teams with repetitive work such as reviewing estimates, reconciling orders or routing claims.',
   },
   {
     icon: 'target' as const, title: 'Small and veteran-owned contractors', href: '/government-contracting', link: 'See government contracting',
@@ -60,17 +54,17 @@ const audiences = [
 ];
 
 const platforms = [
-  { name: 'Sturgeon AI', tag: 'Federal opportunity intelligence', body: 'Finds federal opportunities that fit your company and helps you decide what is worth bidding.', href: site.platforms.sturgeon, ext: true, cta: 'Visit Sturgeon AI' },
-  { name: 'GovCon Command Center', tag: 'Federal contracting education', body: 'Free training that teaches small businesses how federal buying works and how to compete for it.', href: site.platforms.govcon, ext: true, cta: 'Visit GovCon Command Center' },
-  { name: 'Capture Desk', tag: 'Done-with-you capture support', body: 'Hands-on help qualifying an opportunity, deciding bid or no-bid, and getting a compliant response out the door.', href: '/contact?topic=capture-desk', ext: false, cta: 'Ask about Capture Desk' },
+  { name: 'Sturgeon AI', tag: 'Federal opportunity intelligence', body: 'Finds federal opportunities that fit your company and helps you decide what is worth bidding.', href: '/products/sturgeon-ai', ext: false, cta: 'Explore Sturgeon AI' },
+  { name: 'GovCon Command Center', tag: 'Federal contracting education', body: 'Free training that teaches small businesses how federal buying works and how to compete for it.', href: '/products/govcon-command-center', ext: false, cta: 'Explore free training' },
+  { name: 'Capture Desk', tag: 'Capture and proposal support', body: 'Hands-on help qualifying an opportunity, deciding bid or no-bid, and getting a compliant response out the door.', href: '/contact?topic=capture-desk', ext: false, cta: 'Ask about Capture Desk' },
 ];
 
 const faqs: FaqItem[] = [
-  { q: 'What does the free AI readiness score involve?', a: 'Eight questions, one for each dimension of our AI Maturity Model, in about three minutes. Your score and top three priorities show on screen right away. If you want to go further, you can book a strategy session from the results page. Nothing is required to see your score.' },
+  { q: 'What does the free AI readiness score involve?', a: 'Eight questions, one for each dimension of our AI Maturity Model, in about three minutes. Your score and recommended priorities show on screen right away. If you want to go further, you can request a strategy session from the results page. Nothing is required to see your score.' },
   { q: 'How is that different from the full AI Maturity Assessment?', a: 'The free score is a quick read. The full assessment is a paid engagement that scores your organization across all 8 dimensions of the Trapier AI Maturity Model, maps your workflows, and ends with ranked use cases and a 90-day roadmap.' },
   { q: 'Do you only advise, or do you build?', a: 'We build. The assessment tells us what is worth building, and then our team builds and connects the systems, tests them, and trains the people who will run them.' },
   { q: 'What industries do you work with?', a: 'Federal agencies and their primes, and traditional industries such as construction, retail, hospitality and insurance. We also help small and veteran-owned businesses compete for government contracts.' },
-  { q: 'How do federal agencies work with Trapier?', a: 'Trapier Management LLC is an SBA-certified Service-Disabled Veteran-Owned Small Business, CAGE 12LN8. Our SAM.gov registration is active. Our federal page lists our identifiers and how to request a capability statement.' },
+  { q: 'How do federal agencies work with Trapier?', a: 'Trapier Management LLC is an SBA-certified Service-Disabled Veteran-Owned Small Business, CAGE 12LN8. Our SAM.gov registration is active. Our federal page lists our identifiers and includes a downloadable capability statement.' },
   { q: 'Will AI replace our people?', a: 'That is not how we design it. We target the repetitive work that eats your team’s week, and we train your people to own the systems. Every customer-facing step keeps a human check.' },
   { q: 'How do you handle our data?', a: 'We work inside the tools and permissions you approve, and we put guardrails on every agent we ship. Specific security and data-handling terms are set in each engagement agreement.' },
   { q: 'What does an engagement cost?', a: 'It depends on scope, and we quote it after the assessment so you know exactly what you are paying for and why. There is no charge for the readiness score or the first conversation.' },
@@ -85,58 +79,41 @@ export default function Home() {
       <section className="theme-dark relative overflow-hidden bg-surface">
         <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
         <div className="pointer-events-none absolute -top-40 right-0 h-[480px] w-[480px] rounded-full bg-gold-500/10 blur-3xl" aria-hidden="true" />
-        <div className="container-page relative grid items-center gap-16 py-24 lg:grid-cols-12 lg:py-32">
+        <div className="container-page relative grid items-center gap-12 py-14 sm:py-16 lg:grid-cols-12 lg:gap-10 lg:py-20">
           <div className="lg:col-span-7">
-            <p className="eyebrow flex items-center gap-2"><Icon name="shield" className="h-4 w-4" />Service-disabled veteran-owned</p>
-            <h1 className="heading-1 mt-6 max-w-prose text-ink">
-              AI that pays back.<br />Built, proven and run by your team.
+            <p className="eyebrow flex items-center gap-2"><Icon name="shield" className="h-4 w-4 shrink-0" />Service-disabled veteran-owned</p>
+            <h1 className="mt-6 text-[clamp(2.3rem,5.1vw,4.5rem)] font-semibold leading-[1.08] tracking-[-0.045em] text-ink">
+              Put AI to work.<br /><span className="text-ink-accent">Measure the return.</span>
             </h1>
-            <p className="body-1 mt-8 max-w-prose text-ink-secondary">
-              We find where AI saves time or makes money in your operation, build the systems, and train your people to run them. We also help small businesses compete for{' '}
-              <Link href="/government-contracting" className="text-ink underline decoration-gold-500 decoration-2 underline-offset-4 hover:text-ink-accent">government contracts</Link>.
+            <p className="body-1 mt-7 max-w-[34rem] text-ink-secondary">
+              We help businesses and federal teams automate repetitive work, train staff and track the hours saved.
             </p>
-            <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
+            <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-6">
               <Link href={primaryCta.href} className="btn-lg btn-primary">
-                {primaryCta.label}
-                <Icon name="arrow-right" className="h-5 w-5" />
+                {primaryCta.label}<Icon name="arrow-right" className="h-5 w-5 shrink-0" />
               </Link>
-              <p className="body-4 text-ink-muted">Free. Eight questions. Your score on screen.</p>
+              <Link href="/government-contracting" className="inline-flex min-h-11 items-center justify-center gap-2 text-base font-semibold text-ink hover:text-ink-accent">
+                Government contracting <Icon name="arrow-right" className="h-4 w-4 shrink-0 text-ink-accent" />
+              </Link>
             </div>
-            <p className="caption-3 mt-12 flex flex-wrap items-center gap-x-4 gap-y-2 text-ink-muted">
-              <span className="text-ink-secondary">SBA-certified SDVOSB</span>
-              <span aria-hidden="true">·</span>
-              <span>CAGE <span className="font-mono text-ink-secondary">{site.cage}</span></span>
-              <span aria-hidden="true">·</span>
-              <span>UEI <span className="font-mono text-ink-secondary">{site.uei}</span></span>
-            </p>
           </div>
-          <div className="lg:col-span-5">
-            <MaturityVisual />
+          <div className="mx-auto w-full max-w-[396px] lg:col-span-5 lg:mr-4">
+            <FounderPortrait aboveFold />
+            <Link className="group mt-4 flex min-h-11 items-center justify-between gap-4 text-ink hover:text-ink-accent" href="/about">
+              <span className="text-base font-semibold">{site.founder}<span className="body-4 ml-3 inline-block font-normal text-ink-muted">{site.founderTitle}</span></span>
+              <Icon name="arrow-up-right" className="h-5 w-5 text-ink-accent" />
+            </Link>
           </div>
         </div>
-      </section>
-
-      {/* Problem */}
-      <section className="section">
-        <div className="container-page grid gap-16 lg:grid-cols-12">
-          <div className="lg:col-span-5" data-reveal>
-            <p className="eyebrow">The problem</p>
-            <h2 className="heading-2 mt-4 text-ink">Most AI work stalls between the pilot and the payoff.</h2>
-            <p className="body-2 mt-6 text-ink-secondary">
-              The demo looks good. Months later, nothing on the floor has changed. It usually comes down to one of three gaps.
-            </p>
+        <div className="border-t border-line">
+          <div className="container-page relative flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-5">
+            <div className="body-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-ink-secondary">
+              <span className="font-semibold text-ink">SBA-certified SDVOSB</span>
+              <span>CAGE <span className="font-mono text-ink">{site.cage}</span></span>
+              <span>UEI <span className="font-mono text-ink">{site.uei}</span></span>
+            </div>
+            <Link href="/federal" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ink-accent hover:underline">Federal capabilities <Icon name="arrow-right" className="h-4 w-4" /></Link>
           </div>
-          <ol className="lg:col-span-6 lg:col-start-7">
-            {stalls.map(([t, b], i) => (
-              <li key={t} className="flex gap-6 border-t border-line py-8 last:border-b" data-reveal>
-                <span className="font-mono text-sm text-ink-accent">0{i + 1}</span>
-                <div>
-                  <h3 className="title-1 text-ink">{t}</h3>
-                  <p className="body-3 mt-2 text-ink-secondary">{b}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
         </div>
       </section>
 
@@ -145,12 +122,12 @@ export default function Home() {
         <div className="container-page">
           <div className="max-w-prose" data-reveal>
             <p className="eyebrow">How we work</p>
-            <h2 className="heading-2 mt-4 text-ink">Assess. Build. Train and run.</h2>
-            <p className="body-2 mt-6 text-ink-secondary">One method, three phases, and a clear deliverable at the end of each one, so you always know what you paid for.</p>
+            <h2 className="heading-2 mt-4 text-ink">From the first workflow to the handoff.</h2>
+            <p className="body-2 mt-6 text-ink-secondary">Start with a costly, repetitive task. Agree on how to measure improvement before building anything.</p>
           </div>
           <div className="mt-16 grid items-start gap-6 lg:grid-cols-3">
-            {steps.map((s, i) => (
-              <article key={s.n} className={`flex flex-col rounded-2xl border border-line bg-surface-raised p-8 ${i === 1 ? 'lg:mt-12' : ''}`} data-reveal>
+            {steps.map((s) => (
+              <article key={s.n} className={`flex flex-col rounded-2xl border border-line bg-surface-raised p-8`} data-reveal>
                 <div className="flex items-center justify-between">
                   <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy-900 text-gold-400"><Icon name={s.icon} /></span>
                   <span className="font-mono text-sm text-ink-muted">{s.n}</span>
@@ -177,7 +154,7 @@ export default function Home() {
             <p className="eyebrow">Government contracting</p>
             <h2 className="heading-2 mt-4 text-ink">Compete for government contracts with a plan.</h2>
             <p className="body-2 mt-6 text-ink-secondary">
-              We are a registered federal contractor ourselves, and we help small and veteran-owned businesses find the right opportunities, decide what is worth bidding, and get a compliant response out the door. Led by a service-disabled veteran who has won multiple prime federal contracts.
+              We help small and veteran-owned businesses find opportunities, decide which bids are worth the effort and check each response against the solicitation.
             </p>
             <Link href="/government-contracting" className="btn-lg btn-secondary mt-10">
               See government contracting
@@ -196,12 +173,20 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Tagline */}
       <section className="section">
-        <div className="container-page">
-          <p className="heading-2 max-w-4xl text-ink" data-reveal>
-            We don’t hand you a deck and leave. <span className="text-ink-muted">We build it, prove it against the numbers, and teach your people to run it.</span>
-          </p>
+        <div className="container-page grid items-center gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-6" data-reveal>
+            <p className="eyebrow">AI readiness</p>
+            <h2 className="heading-2 mt-4 text-ink">Which project deserves a pilot?</h2>
+            <p className="body-2 mt-6 text-ink-secondary">A team might have clean data and the right tools, yet no process for checking an AI answer. Our eight-question assessment helps you spot those gaps before you invest.</p>
+            <div className="mt-8 flex flex-wrap items-center gap-5">
+              <Link href="/ai-maturity-model" className="btn-lg btn-secondary">Explore the model<Icon name="arrow-right" className="h-4 w-4" /></Link>
+              <Link href="/roi-calculator" className="inline-flex min-h-11 items-center gap-2 font-semibold text-ink-accent hover:underline">Estimate your ROI<Icon name="arrow-right" className="h-4 w-4" /></Link>
+            </div>
+          </div>
+          <div className="theme-dark rounded-2xl bg-surface lg:col-span-5 lg:col-start-8" data-reveal>
+            <MaturityVisual />
+          </div>
         </div>
       </section>
 
@@ -210,7 +195,7 @@ export default function Home() {
         <div className="container-page grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-4" data-reveal>
             <p className="eyebrow">Who we serve</p>
-            <h2 className="heading-3 mt-4 text-ink">Organizations where the work is real and the margin for error is small.</h2>
+            <h2 className="heading-3 mt-4 text-ink">How we can help your team.</h2>
           </div>
           <div className="grid gap-6 sm:grid-cols-2 lg:col-span-8">
             {audiences.map((a, i) => (
@@ -236,7 +221,7 @@ export default function Home() {
               <p className="eyebrow">Platforms</p>
               <h2 className="heading-2 mt-4 text-ink">We use what we build.</h2>
             </div>
-            <p className="body-2 text-ink-secondary lg:col-span-5">Our federal contracting platforms came out of the same method we bring to clients: find the decision that matters, then build the tool that makes it faster.</p>
+            <p className="body-2 text-ink-secondary lg:col-span-5">Whether you need help understanding a solicitation or a second set of eyes on a bid, start with the support that fits your team.</p>
           </div>
           <div className="mt-16 grid gap-6 lg:grid-cols-3">
             {platforms.map((p) => {
@@ -263,28 +248,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Founder */}
-      <section className="section">
-        <div className="container-page grid items-center gap-16 lg:grid-cols-12">
-          <div className="lg:col-span-5" data-reveal>
-            <div className="flex aspect-[4/5] items-center justify-center rounded-2xl border border-dashed border-gold-500 bg-sand-100 p-8 text-center">
-              <Placeholder name="founder_photo" note="A real, approved portrait of Harold" />
-            </div>
-          </div>
-          <div className="lg:col-span-6 lg:col-start-7" data-reveal>
-            <p className="eyebrow">Leadership</p>
-            <h2 className="heading-3 mt-4 text-ink">Led by a service-disabled veteran who has competed for federal work and won.</h2>
-            <p className="body-2 mt-6 text-ink-secondary">
-              {site.founder} is a service-disabled veteran and the founder of Trapier Management. The firm runs on a simple standard: clear objectives, honest status, and nothing called done until it works.
-            </p>
-            <p className="body-2 mt-4 text-ink-secondary">
-              Before Trapier, Harold won seven federal contracts, worth close to $6M, with a previous company. That experience shapes how we build our GovCon platforms and how we work with federal buyers.
-            </p>
-            <p className="body-4 mt-8 text-ink-muted">{site.founder}, {site.founderTitle}</p>
-          </div>
-        </div>
-      </section>
-
       {/* FAQ */}
       <section className="section">
         <div className="container-page grid gap-16 lg:grid-cols-12">
@@ -298,8 +261,8 @@ export default function Home() {
       </section>
 
       <CtaBand
-        heading="Find out where AI will pay back first."
-        body="Eight questions, a score on screen, and a clear next step if you want one."
+        heading="Check your AI readiness."
+        body="Answer eight questions to see your score and where to start."
         reversal="Free. No call required to see your score."
       />
     </main>

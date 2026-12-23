@@ -1,287 +1,124 @@
-"use client";
+'use client';
 
-import { useState } from "react";
+import Link from 'next/link';
+import { useRef, useState } from 'react';
+import Icon from '@/components/Icon';
+
+const example = { hours: '12', rate: '45', weeks: '48', setup: '7500', monthly: '300', delay: '2' };
+
+const fields = [
+  { key: 'hours', label: 'Team hours saved each week', max: 100000, step: 0.01 },
+  { key: 'rate', label: 'Labor cost per hour ($)', max: 100000, step: 0.01 },
+  { key: 'weeks', label: 'Working weeks per year', min: 1, max: 52, step: 1 },
+  { key: 'setup', label: 'One-time setup cost ($)', max: 1000000000, step: 0.01 },
+  { key: 'monthly', label: 'Monthly operating cost ($)', max: 100000000, step: 0.01 },
+  { key: 'delay', label: 'Months until launch', max: 36, step: 1 },
+] as const;
+
+const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+const number = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 });
+
+function estimate(input: typeof example) {
+  const { hours, rate, weeks, setup, monthly, delay } = input;
+  const activeMonths = Math.max(0, 12 - Number(delay));
+  const annualHours = Number(hours) * Number(weeks);
+  const monthlyValue = annualHours * Number(rate) / 12;
+  const firstYearCost = Number(setup) + activeMonths * Number(monthly);
+  const firstYearNet = activeMonths * monthlyValue - firstYearCost;
+  const monthlyNet = monthlyValue - Number(monthly);
+  const payback = monthlyNet <= 0 ? 'No positive return' : Number(setup) === 0 ? 'No upfront cost' :
+    number.format(Number(delay) + Number(setup) / monthlyNet) + ' months';
+  const roi = firstYearCost > 0 ? number.format(100 * firstYearNet / firstYearCost) + '%' : 'No first-year costs';
+
+  return {
+    firstYearNet,
+    metrics: [
+      ['Hours saved in year one', number.format(annualHours * activeMonths / 12)],
+      ['Value of that time', money.format(activeMonths * monthlyValue)],
+      ['First-year costs', money.format(firstYearCost)],
+      ['First-year ROI', roi],
+      ['Payback from project start', payback],
+      ['Three-year net value', money.format((36 - Number(delay)) * monthlyNet - Number(setup))],
+    ],
+  };
+}
 
 export default function ROICalculator() {
-  const [formData, setFormData] = useState({
-    annualRevenue: "",
-    employees: "",
-    currentMaturity: 10,
-    targetMaturity: 30,
-    timeframe: 12,
-    assessmentCost: 50000
-  });
-
-  const [showResults, setShowResults] = useState(false);
-
-  const calculateROI = () => {
-    const revenue = parseFloat(formData.annualRevenue) || 0;
-    const employees = parseInt(formData.employees) || 0;
-    const maturityGap = formData.targetMaturity - formData.currentMaturity;
-    const timeframeYears = formData.timeframe / 12;
-
-    // Cost Savings (2-8% of revenue based on maturity improvement)
-    const savingsRate = 0.02 + (maturityGap / 40) * 0.06; // 2% to 8%
-    const costSavings = revenue * savingsRate;
-
-    // Revenue Growth (3-15% based on maturity improvement)
-    const growthRate = 0.03 + (maturityGap / 40) * 0.12; // 3% to 15%
-    const revenueGrowth = revenue * growthRate;
-
-    // Risk Reduction (based on company size)
-    const riskReduction = Math.min(500000, 50000 + (employees * 200));
-
-    // Productivity Gains (10-40% based on employee count)
-    const productivityRate = 0.10 + (maturityGap / 40) * 0.30; // 10% to 40%
-    const avgSalary = 75000;
-    const productivityGains = employees * avgSalary * productivityRate;
-
-    // Total Annual Value
-    const totalAnnualValue = costSavings + revenueGrowth + riskReduction + productivityGains;
-
-    // ROI and Payback
-    const roi = ((totalAnnualValue - formData.assessmentCost) / formData.assessmentCost) * 100;
-    const paybackMonths = (formData.assessmentCost / (totalAnnualValue / 12));
-
-    return {
-      costSavings,
-      revenueGrowth,
-      riskReduction,
-      productivityGains,
-      totalAnnualValue,
-      roi,
-      paybackMonths,
-      threeYearValue: totalAnnualValue * 3
-    };
-  };
-
-  const formatCurrency = (num: number) => {
-    return new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: 'USD',
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 0
-    }).format(num);
-  };
-
-  const results = showResults ? calculateROI() : null;
+  const [input, setInput] = useState(example);
+  const [valid, setValid] = useState(true);
+  const summary = useRef<HTMLElement>(null);
+  const result = valid ? estimate(input) : null;
 
   return (
-    <main className="min-h-screen bg-gray-50">
-      {/* Hero */}
-      <section className="bg-gradient-to-br from-blue-900 via-blue-800 to-indigo-900 text-white py-16">
-        <div className="max-w-6xl mx-auto px-4 text-center">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">
-            AI Transformation ROI Calculator
-          </h1>
-          <p className="text-xl text-blue-100 max-w-3xl mx-auto">
-            Calculate the potential return on investment for your AI maturity transformation
-          </p>
+    <main>
+      <section className="theme-dark relative overflow-hidden bg-surface">
+        <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+        <div className="container-page relative py-16 lg:py-20">
+          <p className="eyebrow">AI ROI calculator</p>
+          <h1 className="heading-1 mt-6 max-w-4xl text-ink">When would AI pay for itself?</h1>
+          <p className="body-1 mt-6 max-w-prose text-ink-secondary">Compare the value of time your team could save with the cost of building and running one workflow.</p>
         </div>
       </section>
-
-      <div className="max-w-6xl mx-auto px-4 py-12">
-        <div className="grid lg:grid-cols-2 gap-8">
-          {/* Input Form */}
-          <div className="bg-white rounded-2xl shadow-lg p-8">
-            <h2 className="text-2xl font-bold mb-6 text-gray-900">Your Organization</h2>
-
-            <div className="space-y-6">
-              <div>
-                <label className="block text-sm font-semibold mb-2 text-gray-700">
-                  Annual Revenue ($)
-                </label>
+      <section className="container-page grid items-start gap-10 py-16 lg:grid-cols-2 lg:gap-16">
+        <form
+          onSubmit={(event) => { event.preventDefault(); summary.current?.focus(); }}
+          onChange={(event) => setValid(!event.currentTarget.querySelector(':invalid'))}
+        >
+          <h2 className="heading-3">Your assumptions</h2>
+          <p className="body-3 mt-4 text-ink-secondary">Replace the example numbers with your own. Count time saved across the whole team after review and corrections.</p>
+          <div className="mt-8 grid gap-6 sm:grid-cols-2">
+            {fields.map((field) => (
+              <div key={field.key} className="flex flex-col justify-end">
+                <label htmlFor={field.key} className="label">{field.label}</label>
                 <input
-                  type="number"
-                  value={formData.annualRevenue}
-                  onChange={(e) => setFormData({...formData, annualRevenue: e.target.value})}
-                  placeholder="50000000"
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="field invalid:border-red-600" id={field.key} type="number" required
+                  min={'min' in field ? field.min : 0} max={field.max} step={field.step}
+                  inputMode={field.step === 1 ? 'numeric' : 'decimal'}
+                  value={input[field.key]}
+                  onChange={(event) => setInput({ ...input, [field.key]: event.target.value })}
                 />
               </div>
-
-              <div>
-                <label className="block text-sm font-semibold mb-2 text-gray-700">
-                  Number of Employees
-                </label>
-                <input
-                  type="number"
-                  value={formData.employees}
-                  onChange={(e) => setFormData({...formData, employees: e.target.value})}
-                  placeholder="500"
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-semibold mb-2 text-gray-700">
-                  Current AI Maturity Level: {formData.currentMaturity}
-                </label>
-                <input
-                  type="range"
-                  min="0"
-                  max="40"
-                  value={formData.currentMaturity}
-                  onChange={(e) => setFormData({...formData, currentMaturity: parseInt(e.target.value)})}
-                  className="w-full"
-                />
-                <div className="flex justify-between text-xs text-gray-600 mt-1">
-                  <span>Beginner (0)</span>
-                  <span>Advanced (40)</span>
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-sm font-semibold mb-2 text-gray-700">
-                  Target AI Maturity Level: {formData.targetMaturity}
-                </label>
-                <input
-                  type="range"
-                  min="0"
-                  max="40"
-                  value={formData.targetMaturity}
-                  onChange={(e) => setFormData({...formData, targetMaturity: parseInt(e.target.value)})}
-                  className="w-full"
-                />
-                <div className="flex justify-between text-xs text-gray-600 mt-1">
-                  <span>Beginner (0)</span>
-                  <span>Advanced (40)</span>
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-sm font-semibold mb-2 text-gray-700">
-                  Implementation Timeframe: {formData.timeframe} months
-                </label>
-                <input
-                  type="range"
-                  min="6"
-                  max="36"
-                  step="6"
-                  value={formData.timeframe}
-                  onChange={(e) => setFormData({...formData, timeframe: parseInt(e.target.value)})}
-                  className="w-full"
-                />
-                <div className="flex justify-between text-xs text-gray-600 mt-1">
-                  <span>6 months</span>
-                  <span>36 months</span>
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-sm font-semibold mb-2 text-gray-700">
-                  Assessment Investment ($)
-                </label>
-                <select
-                  value={formData.assessmentCost}
-                  onChange={(e) => setFormData({...formData, assessmentCost: parseInt(e.target.value)})}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                >
-                  <option value="25000">$25,000 - Quick Assessment</option>
-                  <option value="50000">$50,000 - Standard</option>
-                  <option value="100000">$100,000 - Comprehensive</option>
-                  <option value="250000">$250,000 - Enterprise</option>
-                </select>
-              </div>
-
-              <button
-                onClick={() => setShowResults(true)}
-                className="w-full bg-blue-900 text-white py-4 rounded-lg font-bold text-lg hover:bg-blue-800 transition"
-              >
-                Calculate ROI
-              </button>
-            </div>
+            ))}
           </div>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <button type="submit" className="btn-lg btn-primary">View estimate<Icon name="arrow-right" className="h-5 w-5" /></button>
+            <button type="button" className="btn-lg btn-secondary" onClick={() => { setInput(example); setValid(true); }}>Reset example</button>
+          </div>
+          <p className="body-4 mt-5 text-ink-muted">Figures update as you type. The calculator runs in your browser.</p>
+        </form>
 
-          {/* Results */}
-          <div className="bg-white rounded-2xl shadow-lg p-8">
-            {!showResults ? (
-              <div className="flex items-center justify-center h-full text-center">
-                <div>
-                  <div className="text-6xl mb-4">📊</div>
-                  <p className="text-gray-600">
-                    Fill in your organization details and click "Calculate ROI" to see your potential returns
-                  </p>
-                </div>
-              </div>
-            ) : results && (
-              <div>
-                <h2 className="text-2xl font-bold mb-6 text-gray-900">Projected ROI</h2>
-
-                {/* Total Annual Value */}
-                <div className="bg-gradient-to-br from-blue-900 to-indigo-900 text-white rounded-xl p-6 mb-6">
-                  <div className="text-sm font-semibold mb-2">Total Annual Value</div>
-                  <div className="text-4xl font-bold mb-2">
-                    {formatCurrency(results.totalAnnualValue)}
-                  </div>
-                  <div className="text-blue-200 text-sm">
-                    {results.roi.toFixed(0)}% ROI • {results.paybackMonths.toFixed(1)} month payback
-                  </div>
-                </div>
-
-                {/* Breakdown */}
-                <div className="space-y-4 mb-6">
-                  <div className="border-l-4 border-green-500 pl-4 py-2">
-                    <div className="text-sm text-gray-600">Cost Savings</div>
-                    <div className="text-2xl font-bold text-gray-900">
-                      {formatCurrency(results.costSavings)}
-                    </div>
-                    <div className="text-xs text-gray-500">Operational efficiency gains</div>
-                  </div>
-
-                  <div className="border-l-4 border-blue-500 pl-4 py-2">
-                    <div className="text-sm text-gray-600">Revenue Growth</div>
-                    <div className="text-2xl font-bold text-gray-900">
-                      {formatCurrency(results.revenueGrowth)}
-                    </div>
-                    <div className="text-xs text-gray-500">New opportunities & optimization</div>
-                  </div>
-
-                  <div className="border-l-4 border-purple-500 pl-4 py-2">
-                    <div className="text-sm text-gray-600">Risk Reduction</div>
-                    <div className="text-2xl font-bold text-gray-900">
-                      {formatCurrency(results.riskReduction)}
-                    </div>
-                    <div className="text-xs text-gray-500">Compliance & security improvements</div>
-                  </div>
-
-                  <div className="border-l-4 border-orange-500 pl-4 py-2">
-                    <div className="text-sm text-gray-600">Productivity Gains</div>
-                    <div className="text-2xl font-bold text-gray-900">
-                      {formatCurrency(results.productivityGains)}
-                    </div>
-                    <div className="text-xs text-gray-500">Workforce efficiency improvements</div>
-                  </div>
-                </div>
-
-                {/* 3-Year Projection */}
-                <div className="bg-gray-50 rounded-xl p-4 mb-6">
-                  <div className="text-sm text-gray-600 mb-1">3-Year Projected Value</div>
-                  <div className="text-3xl font-bold text-gray-900">
-                    {formatCurrency(results.threeYearValue)}
-                  </div>
-                </div>
-
-                {/* CTA */}
-                <a
-                  href="/contact"
-                  className="block w-full bg-yellow-500 text-gray-900 text-center py-4 rounded-lg font-bold text-lg hover:bg-yellow-400 transition"
-                >
-                  Book Your Strategy Session →
-                </a>
-              </div>
+        <section ref={summary} tabIndex={-1} aria-labelledby="estimate" className="theme-dark min-w-0 scroll-mt-24 rounded-2xl bg-surface p-6 text-ink sm:p-9">
+          <h2 id="estimate" className="eyebrow">First-year net value</h2>
+          <div aria-live="polite" aria-atomic="true">
+            {result ? (
+              <p className="heading-2 mt-3 break-words tabular-nums">{money.format(result.firstYearNet)}</p>
+            ) : (
+              <p className="body-2 mt-3">Check the highlighted fields. Enter positive or zero amounts, 1 to 52 working weeks and 0 to 36 months until launch.</p>
             )}
           </div>
-        </div>
+          {result && (
+            <dl className="mt-6 divide-y divide-line">
+              {result.metrics.map(([label, value]) => (
+                <div key={label} className="flex flex-wrap justify-between gap-x-6 gap-y-1 py-3">
+                  <dt className="body-3 text-ink-secondary">{label}</dt>
+                  <dd className="title-3 break-words tabular-nums">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          <p className="body-4 mt-5 text-ink-secondary">Time saved gives your team capacity for other work. Cash savings depend on how you use those hours.</p>
+          <Link href="/contact?topic=assessment" className="btn-lg btn-primary mt-7 text-center">Discuss your estimate<Icon name="arrow-right" className="h-5 w-5 shrink-0" /></Link>
+        </section>
 
-        {/* Disclaimer */}
-        <div className="mt-8 text-center text-sm text-gray-600">
-          <p>
-            * These are estimated projections based on industry benchmarks and typical AI transformation outcomes. 
-            Actual results vary based on implementation quality, organizational readiness, and market conditions.
-          </p>
-        </div>
-      </div>
+        <details className="border-t border-line pt-6 lg:col-span-2">
+          <summary className="title-2 cursor-pointer">How we calculate the estimate</summary>
+          <div className="body-3 mt-4 max-w-prose space-y-4 text-ink-secondary">
+            <p>We multiply weekly hours saved by working weeks and hourly labor cost, then divide by 12. This gives the average monthly value of time recovered.</p>
+            <p>Setup costs count at the start. Time savings and monthly operating costs begin after launch. We subtract total costs from the value of time recovered over the first 12 and 36 months. First-year ROI divides the first year’s net value by its costs.</p>
+            <p>Payback includes the months before launch plus the time needed to recover setup costs from monthly value after expenses. The estimate assumes steady use after launch, excludes revenue growth and rounds dollars for display.</p>
+          </div>
+        </details>
+      </section>
     </main>
   );
 }
