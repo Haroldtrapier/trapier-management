@@ -4,7 +4,6 @@ import Icon from '@/components/Icon';
 import Faq, { faqSchema, type FaqItem } from '@/components/Faq';
 import CtaBand from '@/components/CtaBand';
 import MaturityVisual from '@/components/MaturityVisual';
-import FounderPortrait from '@/components/FounderPortrait';
 import { primaryCta, site } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -97,13 +96,28 @@ export default function Home() {
               </Link>
             </div>
           </div>
-          <div className="mx-auto w-full max-w-[396px] lg:col-span-5 lg:mr-4">
-            <FounderPortrait aboveFold />
-            <Link className="group mt-4 flex min-h-11 items-center justify-between gap-4 text-ink hover:text-ink-accent" href="/about">
-              <span className="text-base font-semibold">{site.founder}<span className="body-4 ml-3 inline-block font-normal text-ink-muted">{site.founderTitle}</span></span>
-              <Icon name="arrow-up-right" className="h-5 w-5 text-ink-accent" />
-            </Link>
-          </div>
+          <aside aria-label="Company capabilities" className="mx-auto w-full max-w-[480px] rounded-2xl border border-line bg-surface-raised p-6 sm:p-8 lg:col-span-5 lg:mx-0">
+            <p className="eyebrow">Core capabilities</p>
+            <h2 className="heading-4 mt-4 text-ink">Strategy. Engineering. Execution.</h2>
+            <ul className="mt-6 divide-y divide-line">
+              {[
+                { icon: 'chart' as const, title: 'AI strategy and readiness', body: 'Identify high-value workflows and measurable priorities.', href: '/ai-maturity-model' },
+                { icon: 'cpu' as const, title: 'AI systems and automation', body: 'Build, integrate, test and train your team.', href: '/contact?topic=assessment' },
+                { icon: 'flag' as const, title: 'Federal contracting support', body: 'Capability, capture and proposal support.', href: '/federal' },
+              ].map((capability) => (
+                <li key={capability.title}>
+                  <Link href={capability.href} className="group flex min-h-11 items-center gap-4 py-5 text-ink hover:text-ink-accent">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-navy-900 text-gold-400"><Icon name={capability.icon} /></span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-base font-semibold">{capability.title}</span>
+                      <span className="body-4 mt-1 block font-normal text-ink-secondary">{capability.body}</span>
+                    </span>
+                    <Icon name="arrow-right" className="h-5 w-5 shrink-0 text-ink-accent" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </aside>
         </div>
         <div className="border-t border-line">
           <div className="container-page relative flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-5">

@@ -21,7 +21,11 @@ for (const [path, html] of pages) test(path + ' renders with valid navigation an
   }
 });
 test('founder portrait and federal capability statement', () => {
-  for (const path of ['/', '/about']) assert.match(pages.get(path), /<img[^>]+harold-trapier\.webp/);
+  for (const [path, html] of pages) {
+    if (path === '/about') assert.match(html, /<img[^>]+harold-trapier\.webp/);
+    else assert.doesNotMatch(html, /<img[^>]+harold-trapier\.webp/, path);
+  }
+  assert.match(pages.get('/'), /aria-label="Company capabilities"/);
   assert.equal(readFileSync('public/harold-trapier.webp').toString('ascii', 8, 12), 'WEBP');
   const statement = 'Trapier-Management-Capability-Statement.pdf';
   assert(pages.get('/federal').includes('href="/' + statement + '"'));
