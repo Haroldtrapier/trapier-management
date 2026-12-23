@@ -13,7 +13,7 @@ for (const [path, html] of pages) test(path + ' renders with valid navigation an
   assert(canonical, path);
   assert.equal(new URL(canonical[1]).pathname, path);
   if (!process.env.NEXT_PUBLIC_SITE_URL) {
-    assert.equal(new URL(canonical[1]).origin, 'https://trapiermanagement.org', path);
+    assert.equal(new URL(canonical[1]).origin, 'https://trapiermanagement.com', path);
   }
   for (const [, href] of html.matchAll(/<a\b[^>]*?\bhref="([^"]+)"/g)) {
     if (href.startsWith('mailto:') || href.startsWith('https://')) continue;
@@ -23,12 +23,16 @@ for (const [path, html] of pages) test(path + ' renders with valid navigation an
     if (url.hash) assert(pages.get(dest).includes('id="' + url.hash.slice(1) + '"'), href);
   }
 });
-test('the corporate website and the email inbox use separate domains', () => {
+test('the corporate website, sitemap and business inbox use trapiermanagement.com', () => {
   const home = output('/');
   const schema = Array.from(home.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g),
     match => JSON.parse(match[1])).find(item => item['@type'] === 'Organization');
   assert.ok(schema);
-  if (!process.env.NEXT_PUBLIC_SITE_URL) assert.equal(schema.url, 'https://trapiermanagement.org');
+  if (!process.env.NEXT_PUBLIC_SITE_URL) assert.equal(schema.url, 'https://trapiermanagement.com');
+  const sitemap = readFileSync(root + 'sitemap.xml.body', 'utf8');
+  const locations = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), match => new URL(match[1]));
+  assert.ok(locations.length > 0);
+  for (const location of locations) assert.equal(location.origin, schema.url);
   assert.equal(schema.email, 'info@trapiermanagement.com');
   assert.match(pages.get('/contact'), /href="mailto:info@trapiermanagement\.com"/);
 });

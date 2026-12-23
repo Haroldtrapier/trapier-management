@@ -4,7 +4,7 @@ function canonicalOrigin(raw?: string) {
     const url = new URL(raw || '');
     if (url.protocol === 'https:' && !url.username && !url.password) return url.origin;
   } catch { /* No override. Use the approved corporate domain. */ }
-  return 'https://trapiermanagement.org';
+  return 'https://trapiermanagement.com';
 }
 export const site = {
   name: 'Trapier Management',

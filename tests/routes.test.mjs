@@ -2,6 +2,7 @@ import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:net';
+import { get } from 'node:http';
 import { once } from 'node:events';
 import { setTimeout as delay } from 'node:timers/promises';
 import { dimensions } from '../lib/lead-forms.ts';
@@ -32,6 +33,35 @@ after(async () => {
     const exit = once(child, 'exit');
     child.kill('SIGTERM');
     await exit;
+  }
+});
+
+// Only the HTTP Host header varies. Keep every request on loopback and
+// inspect the first response without following the redirect off-site.
+function getWithHost(host, path) {
+  return new Promise((resolve, reject) => {
+    get(base + path, { headers: { Host: host } }, response => {
+      response.resume();
+      resolve({ status: response.statusCode, location: response.headers.location });
+    }).on('error', reject);
+  });
+}
+
+test('corporate aliases permanently redirect to .com, preserving the path and query', async () => {
+  for (const host of ['trapiermanagement.org', 'www.trapiermanagement.org', 'www.trapiermanagement.com']) {
+    for (const path of ['/', '/products/sturgeon-ai?source=govcon&campaign=fall', '/contact?topic=teaming&source=federal']) {
+      const { status, location } = await getWithHost(host, path);
+      assert.equal(status, 308, host + path);
+      assert.equal(new URL(location).href, 'https://trapiermanagement.com' + path, host + path);
+    }
+  }
+});
+
+test('the canonical host, local development and preview remain accessible without redirects', async () => {
+  for (const host of ['trapiermanagement.com', 'localhost:3000', 'trapier-management-preview.vercel.app']) {
+    const result = await getWithHost(host, '/contact?topic=teaming');
+    assert.equal(result.status, 200, host);
+    assert.equal(result.location, undefined, host);
   }
 });
 

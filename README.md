@@ -4,7 +4,9 @@ Next.js App Router, React and Tailwind CSS. Use Node 24 with npm. Run `npm ci`, 
 
 ## Site
 
-The corporate site uses https://trapiermanagement.org as its canonical address. The contact inbox remains info@trapiermanagement.com. Changing site metadata does not switch DNS or publish a preview.
+The corporate website uses https://trapiermanagement.com and the contact inbox is info@trapiermanagement.com. The app redirects trapiermanagement.org and the www versions of both domains to the primary address, preserving paths and query parameters. The existing short domain trapmanagement.org is separate and unchanged.
+
+The preview build does not switch public traffic. After launch approval, verify the production deployment first, then point the .com web records to Vercel and confirm HTTPS before switching .org. Preserve the current nameservers, mail routes and email authentication records. Test a deep link on each alias and verify it lands on the same page at the primary address.
 
 The About page includes the founder portrait. The Federal buyers page links directly to the PDF in public/. Review it whenever company credentials change. The AI maturity model, eight-question readiness assessment, ROI calculator, contracting services and product pages are available independently. The assessment and calculator work without submitting personal details.
 
