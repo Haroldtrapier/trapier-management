@@ -1,22 +1,17 @@
 import nodemailer from 'nodemailer';
 import { NextResponse } from 'next/server';
 import { SITE } from './site';
-import { validEmail } from './lead-forms';
+import { mailSenderConfigured, validEmail } from './lead-forms';
+import { acceptedInbox, deliverEmailFirst } from './lead-delivery';
+import { readBoundedJSON } from './request-json';
 
 type Fields = Record<string, string>;
 type Data = Record<string, unknown>;
 
 export async function readLead(request: Request): Promise<Data | null> {
-  if (request.headers.get('content-type')?.split(';')[0].trim() !== 'application/json') return null;
-  if (Number(request.headers.get('content-length')) > 32768) return null;
-  try {
-    const body = await request.text();
-    if (body.length > 32768) return null;
-    const data = JSON.parse(body);
-    return data && typeof data === 'object' && !Array.isArray(data) ? data : null;
-  } catch {
-    return null;
-  }
+  const parsed = await readBoundedJSON(request, 32768);
+  const data = parsed.ok ? parsed.data : null;
+  return data && typeof data === 'object' && !Array.isArray(data) ? data as Data : null;
 }
 
 export function line(value: unknown, limit: number) {
@@ -40,7 +35,7 @@ async function notify(subject: string, fields: Fields) {
   const user = process.env.GMAIL_USER?.trim();
   // Google displays app passwords in groups. Remove copy/paste spaces and line breaks.
   const pass = process.env.GMAIL_APP_PASSWORD?.replace(/\s/g, '');
-  if (!user || !pass || !validEmail(user)) {
+  if (!user || !pass || !mailSenderConfigured(user, pass)) {
     console.warn('Mail unavailable: sender configuration');
     return false;
   }
@@ -59,7 +54,7 @@ async function notify(subject: string, fields: Fields) {
       subject,
       text: Object.entries(fields).filter(([, value]) => value).map(([label, value]) => label + ': ' + value).join('\n\n'),
     });
-    if (result.accepted.length) return true;
+    if (acceptedInbox(result.accepted, SITE.email)) return true;
     console.warn('Mail unavailable: no accepted recipient');
     return false;
   } catch (err) {
@@ -85,20 +80,21 @@ async function forwardToWebhook(payload: Data) {
   return response.ok;
 }
 
-// Wait for both routes so serverless shutdown cannot interrupt the slower one.
-// Never expose submitted fields, credentials or provider errors in logs.
+// Email acceptance is a prerequisite, not an optional fallback. Only
+// forward after email is accepted, so a failed mail submission does not
+// silently create a CRM record that a visitor may duplicate by retrying.
 export async function deliver(type: 'contact' | 'assessment', subject: string, fields: Fields, breakdown?: Data[]) {
-  const results = await Promise.allSettled([
-    notify(subject, fields),
-    forwardToWebhook({ type, ...fields, breakdown }),
-  ]);
-  const [mail, webhook] = results.map(r => r.status === 'fulfilled' && r.value === true);
-  if (!mail && !webhook) {
-    console.warn('No lead delivery confirmed', type);
+  const { emailAccepted, webhookAccepted } = await deliverEmailFirst(
+    () => notify(subject, fields),
+    process.env.LEAD_WEBHOOK_URL
+      ? () => forwardToWebhook({ type, ...fields, breakdown })
+      : undefined,
+  );
+  if (!emailAccepted) {
+    console.warn('No inbox mail acceptance confirmed', type);
     return NextResponse.json({ error: 'Delivery could not be confirmed.' }, { status: 503 });
   }
-  if ((!mail && process.env.GMAIL_USER) || (!webhook && process.env.LEAD_WEBHOOK_URL)) {
-    console.warn('One lead delivery channel failed', type, mail ? 'webhook' : 'email');
-  }
+  if (webhookAccepted === false) console.warn('Optional lead webhook failed', type);
+  // Provider acceptance is not evidence of receipt in the actual mailbox.
   return NextResponse.json({ success: true });
 }

@@ -133,3 +133,9 @@ export const industries = ['Construction', 'Retail', 'Hospitality', 'Insurance',
 export function validEmail(value: string) {
   return value.length <= 254 && /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i.test(value);
 }
+
+// Shared server-side check: a webhook alone cannot tell a visitor that
+// their inquiry was accepted for delivery to the business inbox.
+export function mailSenderConfigured(user?: string, appPassword?: string): boolean {
+  return Boolean(user?.trim() && validEmail(user.trim()) && appPassword?.replace(/\s/g, ''));
+}
