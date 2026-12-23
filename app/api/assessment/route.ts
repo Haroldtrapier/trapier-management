@@ -1,5 +1,5 @@
 import { contactInfo, deliver, invalid, line, readLead } from '@/lib/mail';
-import { dimensions, industries, levelFor, MAX } from '@/lib/lead-forms';
+import { dimensions, industries, levelFor, MAX, leadSourceLabel } from '@/lib/lead-forms';
 
 export async function POST(request: Request) {
   const data = await readLead(request);
@@ -21,6 +21,7 @@ export async function POST(request: Request) {
   const { level } = levelFor(total);
   return deliver('assessment', 'AI readiness - strategy session request', {
     ...contact,
+    'Inquiry source': leadSourceLabel(data.source),
     Industry: industry,
     Score: total + '/' + MAX,
     Level: level,

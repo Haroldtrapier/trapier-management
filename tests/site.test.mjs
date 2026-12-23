@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 
 const root = '.next/server/app/';
-const paths = ['/', '/about', '/government-contracting', '/contact', '/federal', '/ai-maturity-model', '/ai-maturity-assessment', '/roi-calculator', '/products/harpoon-ai', '/products/sturgeon-ai', '/products/empire-build-lab', '/products/govcon-command-center', '/terms', '/privacy'];
+const paths = ['/', '/about', '/enterprise', '/government-contracting', '/contact', '/federal', '/ai-maturity-model', '/ai-maturity-assessment', '/roi-calculator', '/products/harpoon-ai', '/products/sturgeon-ai', '/products/empire-build-lab', '/products/govcon-command-center', '/terms', '/privacy'];
 const output = path => readFileSync(root + (path === '/' ? 'index' : path.slice(1)) + '.html', 'utf8');
 const pages = new Map(paths.map(path => [path, output(path).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')]));
 for (const [path, html] of pages) test(path + ' renders with valid navigation and metadata', () => {
@@ -30,4 +30,13 @@ test('founder portrait and federal capability statement', () => {
   const statement = 'Trapier-Management-Capability-Statement.pdf';
   assert(pages.get('/federal').includes('href="/' + statement + '"'));
   assert.equal(readFileSync('public/' + statement).toString('ascii', 0, 5), '%PDF-');
+});
+
+test('enterprise positioning and truthful product showcase', () => {
+  const home = pages.get('/');
+  assert.match(home, /Different missions\. One accountable partner\./);
+  assert.match(home, /Illustrative opportunity/);
+  assert.match(home, /Not a live screenshot, award or customer performance result/);
+  assert.match(home, /href="\/enterprise"/);
+  assert.match(pages.get('/enterprise'), /not a customer case study or a performance claim/);
 });

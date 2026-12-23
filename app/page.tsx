@@ -43,7 +43,7 @@ const audiences = [
     body: 'An SBA-certified SDVOSB that can assess, build and train for AI work, and a teaming partner for primes that need SDVOSB participation.',
   },
   {
-    icon: 'building' as const, title: 'Traditional industries', href: '/contact?topic=assessment', link: 'Talk about your operation',
+    icon: 'building' as const, title: 'Enterprise and operations teams', href: '/enterprise', link: 'Explore enterprise AI',
     body: 'Construction, retail, hospitality and insurance teams with repetitive work such as reviewing estimates, reconciling orders or routing claims.',
   },
   {
@@ -55,7 +55,7 @@ const audiences = [
 const platforms = [
   { name: 'Sturgeon AI', tag: 'Federal opportunity intelligence', body: 'Finds federal opportunities that fit your company and helps you decide what is worth bidding.', href: '/products/sturgeon-ai', ext: false, cta: 'Explore Sturgeon AI' },
   { name: 'GovCon Command Center', tag: 'Federal contracting education', body: 'Free training that teaches small businesses how federal buying works and how to compete for it.', href: '/products/govcon-command-center', ext: false, cta: 'Explore free training' },
-  { name: 'Capture Desk', tag: 'Capture and proposal support', body: 'Hands-on help qualifying an opportunity, deciding bid or no-bid, and getting a compliant response out the door.', href: '/contact?topic=capture-desk', ext: false, cta: 'Ask about Capture Desk' },
+  { name: 'Capture Desk', tag: 'Capture and proposal support', body: 'Hands-on help qualifying an opportunity, deciding bid or no-bid, and getting a compliant response out the door.', href: '/contact?topic=capture-desk&source=capture-desk', ext: false, cta: 'Ask about Capture Desk' },
 ];
 
 const faqs: FaqItem[] = [
@@ -82,41 +82,48 @@ export default function Home() {
           <div className="lg:col-span-7">
             <p className="eyebrow flex items-center gap-2"><Icon name="shield" className="h-4 w-4 shrink-0" />Service-disabled veteran-owned</p>
             <h1 className="mt-6 text-[clamp(2.3rem,5.1vw,4.5rem)] font-semibold leading-[1.08] tracking-[-0.045em] text-ink">
-              Put AI to work.<br /><span className="text-ink-accent">Measure the return.</span>
+              AI that moves<br /><span className="text-ink-accent">business forward.</span>
             </h1>
             <p className="body-1 mt-7 max-w-[34rem] text-ink-secondary">
-              We help businesses and federal teams automate repetitive work, train staff and track the hours saved.
+              We engineer AI systems for businesses and federal teams, with measurable outcomes and human oversight.
             </p>
             <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-6">
               <Link href={primaryCta.href} className="btn-lg btn-primary">
                 {primaryCta.label}<Icon name="arrow-right" className="h-5 w-5 shrink-0" />
               </Link>
-              <Link href="/government-contracting" className="inline-flex min-h-11 items-center justify-center gap-2 text-base font-semibold text-ink hover:text-ink-accent">
-                Government contracting <Icon name="arrow-right" className="h-4 w-4 shrink-0 text-ink-accent" />
+              <Link href="/federal" className="inline-flex min-h-11 items-center justify-center gap-2 text-base font-semibold text-ink hover:text-ink-accent">
+                Federal capabilities <Icon name="arrow-right" className="h-4 w-4 shrink-0 text-ink-accent" />
               </Link>
             </div>
           </div>
-          <aside aria-label="Company capabilities" className="mx-auto w-full max-w-[480px] rounded-2xl border border-line bg-surface-raised p-6 sm:p-8 lg:col-span-5 lg:mx-0">
-            <p className="eyebrow">Core capabilities</p>
-            <h2 className="heading-4 mt-4 text-ink">Strategy. Engineering. Execution.</h2>
-            <ul className="mt-6 divide-y divide-line">
-              {[
-                { icon: 'chart' as const, title: 'AI strategy and readiness', body: 'Identify high-value workflows and measurable priorities.', href: '/ai-maturity-model' },
-                { icon: 'cpu' as const, title: 'AI systems and automation', body: 'Build, integrate, test and train your team.', href: '/contact?topic=assessment' },
-                { icon: 'flag' as const, title: 'Federal contracting support', body: 'Capability, capture and proposal support.', href: '/federal' },
-              ].map((capability) => (
-                <li key={capability.title}>
-                  <Link href={capability.href} className="group flex min-h-11 items-center gap-4 py-5 text-ink hover:text-ink-accent">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-navy-900 text-gold-400"><Icon name={capability.icon} /></span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-base font-semibold">{capability.title}</span>
-                      <span className="body-4 mt-1 block font-normal text-ink-secondary">{capability.body}</span>
+          <aside aria-label="Company capabilities" className="relative mx-auto w-full max-w-[460px] overflow-hidden rounded-2xl border border-line-strong bg-surface-raised lg:col-span-5 lg:mx-0">
+            <div className="flex items-center justify-between gap-4 border-b border-line-strong px-6 py-4 sm:px-8">
+              <span className="caption-2 text-ink-accent">Trapier · Delivery framework</span>
+              <Icon name="shield" className="h-5 w-5 shrink-0 text-ink-accent" />
+            </div>
+            <div className="px-6 py-6 sm:px-8">
+              <h2 className="title-1 text-ink">From business problem to accountable system.</h2>
+              <ol className="relative mt-6">
+                {[
+                  { icon: 'chart' as const, title: '01 / DEFINE', text: 'Measure the baseline and agree on success.' },
+                  { icon: 'cpu' as const, title: '02 / ENGINEER', text: 'Connect tools, automate and test exceptions.' },
+                  { icon: 'shield' as const, title: '03 / VALIDATE', text: 'Human approval before consequential action.' },
+                  { icon: 'graduation' as const, title: '04 / HAND OFF', text: 'Train your team and track the results.' },
+                ].map((stage, index) => (
+                  <li key={stage.title} className="relative flex items-center gap-4 pb-5 last:pb-0">
+                    {index < 3 && <span aria-hidden="true" className="absolute left-5 top-10 h-[calc(100%-24px)] w-px bg-gold-400/40" />}
+                    <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-gold-400/40 bg-surface text-gold-400"><Icon name={stage.icon} className="h-5 w-5" /></span>
+                    <span>
+                      <span className="caption-2 block text-ink-accent">{stage.title}</span>
+                      <span className="body-4 mt-1 block text-ink-secondary">{stage.text}</span>
                     </span>
-                    <Icon name="arrow-right" className="h-5 w-5 shrink-0 text-ink-accent" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div className="border-t border-line-strong bg-surface px-6 py-4 sm:px-8">
+              <Link href="/enterprise" className="inline-flex min-h-11 items-center gap-2 font-semibold text-ink-accent hover:underline">Explore our engineering services <Icon name="arrow-right" className="h-4 w-4" /></Link>
+            </div>
           </aside>
         </div>
         <div className="border-t border-line">
@@ -127,6 +134,29 @@ export default function Home() {
               <span>UEI <span className="font-mono text-ink">{site.uei}</span></span>
             </div>
             <Link href="/federal" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ink-accent hover:underline">Federal capabilities <Icon name="arrow-right" className="h-4 w-4" /></Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Three buyer journeys */}
+      <section className="section border-b border-line">
+        <div className="container-page">
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-end" data-reveal>
+            <div className="lg:col-span-7">
+              <p className="eyebrow">Who we serve</p>
+              <h2 className="heading-2 mt-4 max-w-2xl text-ink">Different missions. One accountable partner.</h2>
+            </div>
+            <p className="body-2 max-w-prose text-ink-secondary lg:col-span-5">Choose the path that matches your organization and find the right next step.</p>
+          </div>
+          <div className="mt-10 grid divide-y divide-line border-y border-line lg:grid-cols-3 lg:divide-x lg:divide-y-0">
+            {audiences.map((a, i) => (
+              <Link key={a.title} href={a.href} className="group block py-8 lg:px-8 lg:first:pl-0 lg:last:pr-0" data-reveal>
+                <div className="flex items-center justify-between"><Icon name={a.icon} className="h-8 w-8 text-icon-accent" /><span className="font-mono text-sm text-ink-muted">0{i + 1}</span></div>
+                <h3 className="heading-4 mt-4 text-ink">{a.title}</h3>
+                <p className="body-3 mt-3 text-ink-secondary">{a.body}</p>
+                <span className="mt-6 inline-flex min-h-11 items-center gap-2 font-semibold text-ink-accent group-hover:underline">{a.link}<Icon name="arrow-right" className="h-4 w-4" /></span>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
@@ -155,6 +185,21 @@ export default function Home() {
                 </ul>
               </article>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section border-y border-line">
+        <div className="container-page grid gap-10 lg:grid-cols-12 lg:items-start">
+          <div className="lg:col-span-5" data-reveal>
+            <p className="eyebrow">Proof before promises</p>
+            <h2 className="heading-3 mt-4 text-ink">Review the evidence behind the engagement.</h2>
+            <p className="body-3 mt-5 text-ink-secondary">Our public capability statement gives acquisition teams our business identifiers and core competencies. Our readiness tools help leaders evaluate where AI is worth an investment.</p>
+          </div>
+          <div className="divide-y divide-line border-y border-line lg:col-span-7" data-reveal>
+            <Link href="/federal#capabilities" className="group flex items-center justify-between gap-6 py-6"><div><p className="title-2 text-ink">Federal capability statement</p><p className="body-4 mt-2 text-ink-secondary">SDVOSB credentials, CAGE, UEI and teaming information</p></div><Icon name="arrow-right" className="h-5 w-5 shrink-0 text-icon-accent" /></Link>
+            <Link href="/ai-maturity-model" className="group flex items-center justify-between gap-6 py-6"><div><p className="title-2 text-ink">AI Maturity Model</p><p className="body-4 mt-2 text-ink-secondary">Eight dimensions for a practical roadmap</p></div><Icon name="arrow-right" className="h-5 w-5 shrink-0 text-icon-accent" /></Link>
+            <Link href="/roi-calculator" className="group flex items-center justify-between gap-6 py-6"><div><p className="title-2 text-ink">AI ROI calculator</p><p className="body-4 mt-2 text-ink-secondary">Estimate the return from your own assumptions</p></div><Icon name="arrow-right" className="h-5 w-5 shrink-0 text-icon-accent" /></Link>
           </div>
         </div>
       </section>
@@ -204,60 +249,62 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Who we serve */}
-      <section className="section border-t border-line">
-        <div className="container-page grid gap-16 lg:grid-cols-12">
-          <div className="lg:col-span-4" data-reveal>
-            <p className="eyebrow">Who we serve</p>
-            <h2 className="heading-3 mt-4 text-ink">How we can help your team.</h2>
-          </div>
-          <div className="grid gap-6 sm:grid-cols-2 lg:col-span-8">
-            {audiences.map((a, i) => (
-              <Link key={a.title} href={a.href} className={`group flex flex-col rounded-2xl border border-line bg-surface-raised p-8 transition-colors duration-300 ease-brand hover:border-line-strong hover:bg-surface-sunken ${i === 0 ? 'sm:col-span-2' : ''}`} data-reveal>
-                <span className="text-icon-accent"><Icon name={a.icon} className="h-8 w-8" /></span>
-                <h3 className="heading-4 mt-6 text-ink">{a.title}</h3>
-                <p className="body-3 mt-4 max-w-prose text-ink-secondary">{a.body}</p>
-                <span className="body-4 mt-8 inline-flex items-center gap-2 font-semibold text-ink">
-                  {a.link}
-                  <Icon name="arrow-right" className="h-4 w-4 transition-transform duration-500 ease-brand group-hover:translate-x-1" />
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Platforms */}
+      {/* Flagship showcase */}
       <section id="platforms" className="theme-dark section scroll-mt-16 bg-surface">
         <div className="container-page">
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-end" data-reveal>
-            <div className="lg:col-span-7">
-              <p className="eyebrow">Platforms</p>
-              <h2 className="heading-2 mt-4 text-ink">We use what we build.</h2>
+          <div className="grid items-center gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-5" data-reveal>
+              <p className="eyebrow">Flagship platform · Sturgeon AI</p>
+              <h2 className="heading-2 mt-4 text-ink">Find the right contract. Know when to walk away.</h2>
+              <p className="body-2 mt-6 text-ink-secondary">Sturgeon brings opportunity discovery, buyer research, requirements and bid preparation into one contracting workflow.</p>
+              <ul className="mt-8 space-y-4">
+                {['Match opportunities to your capabilities', 'Check eligibility and delivery constraints', 'Track deadlines and organize your response'].map(item => <li key={item} className="flex gap-3 text-ink"><Icon name="check" className="mt-0.5 h-5 w-5 shrink-0 text-icon-accent" />{item}</li>)}
+              </ul>
+              <Link href="/products/sturgeon-ai" className="btn-lg btn-primary mt-8">Explore Sturgeon AI<Icon name="arrow-right" className="h-5 w-5" /></Link>
             </div>
-            <p className="body-2 text-ink-secondary lg:col-span-5">Whether you need help understanding a solicitation or a second set of eyes on a bid, start with the support that fits your team.</p>
+            <figure className="overflow-hidden rounded-2xl border border-line-strong bg-surface-raised lg:col-span-7" data-reveal>
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line-strong px-6 py-4">
+                <span className="flex items-center gap-3 font-semibold text-ink"><Icon name="target" className="h-6 w-6 text-icon-accent" /> Sturgeon AI</span>
+                <span className="caption-2 text-ink-muted">Illustrative opportunity</span>
+              </div>
+              <div className="p-6 sm:p-8">
+                <div className="flex flex-wrap items-start justify-between gap-4">
+                  <div><p className="caption-2 text-ink-muted">Bid qualification</p><h3 className="heading-4 mt-2 text-ink">120 laptops · 30-day delivery</h3></div>
+                  <span className="rounded-full border border-gold-400/50 px-4 py-2 text-sm font-semibold text-ink-accent">Hold for evidence</span>
+                </div>
+                <dl className="mt-6 divide-y divide-line-strong border-y border-line-strong">
+                  {[
+                    ['Requirement', '120 units, delivery within 30 days', 'Review'],
+                    ['Supplier', 'Price available; stock not confirmed', 'Open'],
+                    ['Decision', 'Confirm inventory and delivery in writing', 'Hold'],
+                  ].map(([label, value, state]) => (
+                    <div key={label} className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 py-4 sm:grid-cols-[7rem_1fr_auto]">
+                      <dt className="body-4 font-semibold text-ink">{label}</dt>
+                      <dd className="body-4 order-3 col-span-2 text-ink-secondary sm:order-none sm:col-span-1">{value}</dd>
+                      <dd className="body-4 text-ink-accent">{state}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <div className="mt-6 flex items-start gap-3"><Icon name="shield" className="mt-0.5 h-5 w-5 shrink-0 text-icon-accent" /><p className="body-4 text-ink-secondary">The contractor makes the final bid decision. Missing supplier evidence remains an open requirement.</p></div>
+              </div>
+              <figcaption className="border-t border-line-strong px-6 py-4 text-xs leading-relaxed text-ink-muted">Example workflow using fictional solicitation details. Not a live screenshot, award or customer performance result.</figcaption>
+            </figure>
           </div>
-          <div className="mt-16 grid gap-6 lg:grid-cols-3">
-            {platforms.map((p) => {
-              const inner = (
-                <>
-                  <p className="caption-2 text-ink-accent">{p.tag}</p>
-                  <h3 className="heading-4 mt-4 text-ink">{p.name}</h3>
-                  <p className="body-3 mt-4 flex-1 text-ink-secondary">{p.body}</p>
-                  <span className="body-4 mt-8 inline-flex items-center gap-2 font-semibold text-ink">
-                    {p.cta}
-                    <Icon name={p.ext ? 'arrow-up-right' : 'arrow-right'} className="h-4 w-4" />
-                    {p.ext && <span className="sr-only">(opens in a new tab)</span>}
-                  </span>
-                </>
-              );
-              const cls = 'group flex flex-col rounded-2xl border border-line bg-surface-raised p-8 transition-colors duration-300 ease-brand hover:border-line-strong';
-              return p.ext ? (
-                <a key={p.name} href={p.href} target="_blank" rel="noopener noreferrer" className={cls} data-reveal>{inner}</a>
-              ) : (
-                <Link key={p.name} href={p.href} className={cls} data-reveal>{inner}</Link>
-              );
-            })}
+          <div className="mt-16 border-t border-line-strong pt-8">
+            <p className="eyebrow">Complementary solutions</p>
+            <div className="mt-6 grid gap-x-10 gap-y-0 sm:grid-cols-2">
+              {[
+                ...platforms.filter(p => p.name !== 'Sturgeon AI'),
+                {name: 'Harpoon AI', tag: 'Sales follow-up', body: 'Prioritize inquiries and draft replies for human approval.', href: '/products/harpoon-ai', cta: 'Explore Harpoon AI'},
+                {name: 'Empire Build Lab', tag: 'Custom AI development', body: 'Map a repetitive task, build a pilot and measure the difference.', href: '/products/empire-build-lab', cta: 'Explore custom AI'},
+              ].map(p => (
+                <Link key={p.name} href={p.href} className="group flex items-start justify-between gap-6 border-b border-line-strong py-6" data-reveal>
+                  <div><p className="caption-2 text-ink-accent">{p.tag}</p><h3 className="title-1 mt-2 text-ink">{p.name}</h3><p className="body-4 mt-2 text-ink-secondary">{p.body}</p></div>
+                  <Icon name="arrow-up-right" className="mt-2 h-5 w-5 shrink-0 text-ink-accent group-hover:translate-x-1" />
+                  <span className="sr-only">{p.cta}</span>
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </section>

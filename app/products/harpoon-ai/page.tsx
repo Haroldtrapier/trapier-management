@@ -13,7 +13,7 @@ export default function HarpoonAI() {
       title="Harpoon AI"
       category="Sales follow-up"
       introduction="Help your team prioritize incoming inquiries and prepare replies that a sales representative reviews before sending."
-      action={{ label: 'Ask about Harpoon AI', href: '/contact?topic=other' }}
+      action={{ label: 'Ask about Harpoon AI', href: '/contact?topic=other&source=harpoon' }}
       secondary={{ label: 'Estimate time savings', href: '/roi-calculator' }}
       example={{
         heading: 'A buyer asks for a quote',

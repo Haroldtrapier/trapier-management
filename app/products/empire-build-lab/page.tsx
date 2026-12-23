@@ -13,7 +13,7 @@ export default function EmpireBuildLab() {
       title="Empire Build Lab"
       category="Custom AI development"
       introduction="Bring us a repetitive task. We’ll map the process, build a pilot and help your team measure the difference."
-      action={{ label: 'Discuss a project', href: '/contact?topic=assessment' }}
+      action={{ label: 'Discuss a project', href: '/contact?topic=assessment&source=empire-build-lab' }}
       secondary={{ label: 'Estimate the return', href: '/roi-calculator' }}
       example={{
         heading: 'Checking a supplier invoice',

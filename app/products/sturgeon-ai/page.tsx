@@ -15,7 +15,7 @@ export default function SturgeonAI() {
       category="Federal opportunity research"
       introduction="Find federal contracts that fit your business and check the requirements before you spend time writing a proposal."
       action={{ label: 'Visit Sturgeon AI', href: site.platforms.sturgeon }}
-      secondary={{ label: 'Request a walkthrough', href: '/contact?topic=govcon' }}
+      secondary={{ label: 'Request a walkthrough', href: '/contact?topic=govcon&source=sturgeon' }}
       example={{
         heading: 'Should we bid on a laptop order?',
         details: [

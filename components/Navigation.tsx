@@ -7,7 +7,7 @@ import Icon from './Icon';
 import { primaryCta } from '@/lib/site';
 
 const links = [
-  { href: '/#approach', label: 'AI services', match: '/#approach' },
+  { href: '/enterprise', label: 'Enterprise AI', match: '/enterprise' },
   { href: '/government-contracting', label: 'Government contracting', match: '/government-contracting' },
   { href: '/federal', label: 'Federal buyers', match: '/federal' },
   { href: '/about', label: 'About', match: '/about' },

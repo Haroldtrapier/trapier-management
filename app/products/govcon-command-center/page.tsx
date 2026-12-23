@@ -13,7 +13,7 @@ export default function GovConCommandCenter() {
       title="GovCon Command Center"
       category="Government contracting education"
       introduction="Learn how to read a solicitation, check eligibility and decide when your small business is ready to bid."
-      action={{ label: 'Ask about free training', href: '/contact?topic=govcon' }}
+      action={{ label: 'Ask about free training', href: '/contact?topic=govcon&source=govcon-academy' }}
       secondary={{ label: 'Explore bid support', href: '/government-contracting' }}
       example={{
         heading: 'Your first solicitation review',

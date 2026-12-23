@@ -3,7 +3,7 @@ import { Wordmark } from './Navigation';
 import { site } from '@/lib/site';
 
 const cols = [
-  { title: 'Company', links: [ { href: '/about', label: 'About' }, { href: '/government-contracting', label: 'Government contracting' }, { href: '/federal', label: 'Federal buyers' }, { href: '/contact', label: 'Contact' } ] },
+  { title: 'Company', links: [ { href: '/enterprise', label: 'Enterprise AI' }, { href: '/about', label: 'About' }, { href: '/government-contracting', label: 'Government contracting' }, { href: '/federal', label: 'Federal buyers' }, { href: '/contact', label: 'Contact' } ] },
   { title: 'Platforms', links: [ { href: '/products/sturgeon-ai', label: 'Sturgeon AI' }, { href: '/products/govcon-command-center', label: 'GovCon Command Center' }, { href: '/contact?topic=capture-desk', label: 'Capture Desk' } ] },
   { title: 'Resources', links: [ { href: '/ai-maturity-assessment', label: 'AI readiness score' }, { href: '/ai-maturity-model', label: 'AI Maturity Model' }, { href: '/roi-calculator', label: 'AI ROI calculator' }, { href: '/federal#capabilities', label: 'Capability statement' } ] },
 ];

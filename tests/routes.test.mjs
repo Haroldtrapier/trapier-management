@@ -43,7 +43,7 @@ const contact = {...person, message: 'Synthetic test inquiry', topic: 'assessmen
 const assessment = {...person, industry: 'Other', breakdown: dimensions.map(d => ({dimension: d.name, score: 3}))};
 
 test('contact route cannot report success with no mailbox integration', async () => {
-  const result = await post('/api/contact', contact);
+  const result = await post('/api/contact', {...contact, source: 'enterprise'});
   assert.equal(result.status, 503);
   assert.deepEqual(await result.json(), {error: 'Delivery could not be confirmed.'});
   assert.equal((await post('/api/contact', {...contact, email: 'not-an-email'})).status, 400);
@@ -51,7 +51,7 @@ test('contact route cannot report success with no mailbox integration', async ()
 test('readiness route rejects malformed scores and holds valid inquiries without mail', async () => {
   assert.equal((await post('/api/assessment', {...assessment, breakdown: assessment.breakdown.slice(1)})).status, 400);
   assert.equal((await post('/api/assessment', {...assessment, breakdown: assessment.breakdown.map(d => ({...d, score: 99}))})).status, 400);
-  const result = await post('/api/assessment', assessment);
+  const result = await post('/api/assessment', {...assessment, source: 'enterprise'});
   assert.equal(result.status, 503);
   assert.deepEqual(await result.json(), {error: 'Delivery could not be confirmed.'});
 });

@@ -5,7 +5,7 @@ import Icon from '@/components/Icon';
 import { site } from '@/lib/site';
 import { useDirectSend } from '@/components/DeliveryMode';
 import LeadFallback, { submitLead } from '@/components/LeadFallback';
-import { topics, validEmail } from '@/lib/lead-forms';
+import { topics, validEmail, leadSource, leadSourceLabel } from '@/lib/lead-forms';
 
 type Errors = Partial<Record<'name' | 'email' | 'message', string>>;
 
@@ -13,12 +13,14 @@ export default function ContactPage() {
   const directSend = useDirectSend();
   const [form, setForm] = useState({ name: '', email: '', company: '', phone: '', topic: 'assessment', message: '' });
   const [score, setScore] = useState<string | null>(null);
+  const [source, setSource] = useState<string | null>(null);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error' | 'invalid' | 'draft'>('idle');
 
   useEffect(() => {
     const p = new URLSearchParams(window.location.search);
     const t = p.get('topic');
+    setSource(leadSource(p.get('source')));
     if (t && topics.some((x) => x.value === t)) {
       setForm((f) => ({
         ...f, topic: t,
@@ -40,7 +42,7 @@ export default function ContactPage() {
 
   const topicLabel = topics.find((t) => t.value === form.topic)?.label ?? form.topic;
   const draft = [
-    topicLabel, form.message + '\n', form.name, form.email, form.company, form.phone,
+    topicLabel, source ? 'Inquiry source: ' + leadSourceLabel(source) : '', form.message + '\n', form.name, form.email, form.company, form.phone,
     score ? 'AI readiness score: ' + score + '%' : '',
   ].filter(Boolean).join('\n');
 
@@ -56,7 +58,7 @@ export default function ContactPage() {
     if (status === 'sending') return;
     if (!directSend) { setStatus('draft'); return; }
     setStatus('sending');
-    const outcome = await submitLead('/api/contact', { ...form, topic: topicLabel, score });
+    const outcome = await submitLead('/api/contact', { ...form, topic: topicLabel, score, source });
     setStatus(outcome);
     if (outcome === 'sent') setForm((f) => ({ ...f, name: '', email: '', company: '', phone: '', message: '' }));
   };

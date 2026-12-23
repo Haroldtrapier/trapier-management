@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { acceptedInbox, deliverEmailFirst } from '../lib/lead-delivery.ts';
-import { mailSenderConfigured } from '../lib/lead-forms.ts';
+import { mailSenderConfigured, leadSource, leadSourceLabel } from '../lib/lead-forms.ts';
 import { readBoundedJSON } from '../lib/request-json.ts';
 
 test('email failure never forwards or reports success', async () => {
@@ -72,4 +72,13 @@ test('bounded reader cancels streamed overflow and rejects advertised oversized 
     method: 'POST', body: '{}', headers: {'Content-Type': 'application/json', 'Content-Length': '500'},
   });
   assert.deepEqual(await readBoundedJSON(declared, 20), {ok: false, status: 413});
+});
+
+test('lead attribution uses only known internal journey labels', () => {
+  assert.equal(leadSource('enterprise'), 'enterprise');
+  assert.equal(leadSourceLabel('sturgeon'), 'Sturgeon AI');
+  for (const invalid of [null, undefined, '', 'constructor', '__proto__', 'https://example.test', 'private@example.test', {}]) {
+    assert.equal(leadSource(invalid), null);
+    assert.equal(leadSourceLabel(invalid), 'Direct or unspecified');
+  }
 });

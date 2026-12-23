@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import nodemailer from 'nodemailer';
 import { NextResponse } from 'next/server';
 import { SITE } from './site';
@@ -84,10 +85,11 @@ async function forwardToWebhook(payload: Data) {
 // forward after email is accepted, so a failed mail submission does not
 // silently create a CRM record that a visitor may duplicate by retrying.
 export async function deliver(type: 'contact' | 'assessment', subject: string, fields: Fields, breakdown?: Data[]) {
+  const receiptFields = { ...fields, 'Inquiry reference': randomUUID() };
   const { emailAccepted, webhookAccepted } = await deliverEmailFirst(
-    () => notify(subject, fields),
+    () => notify(subject, receiptFields),
     process.env.LEAD_WEBHOOK_URL
-      ? () => forwardToWebhook({ type, ...fields, breakdown })
+      ? () => forwardToWebhook({ type, ...receiptFields, breakdown })
       : undefined,
   );
   if (!emailAccepted) {
