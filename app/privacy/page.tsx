@@ -8,6 +8,7 @@ export default function Privacy() {
   return (
     <LegalPage title="Privacy policy">
       <section><h2>Inquiries and assessments</h2>
+        <p>When you submit a form, we validate your entries. We may use Web3Forms to forward your inquiry to our business inbox and store a copy for follow-up. If you prefer, you can email us directly at <a className="underline" href={`mailto:${site.email}`}>{site.email}</a>. Please leave out sensitive or restricted information.</p>
         <p>You can see your AI readiness score and estimate your return on investment without giving us your contact information. The calculators run in your browser. If you choose to write to us from your results, the contact page link can include your score percentage.</p>
         <p>When you send an inquiry or request a strategy session, we use the details you provide to respond. These may include your name, work email, organization, phone number, industry, message and assessment results. An inquiry may include the selected internal service page and a reference number so we can route and reconcile it. We do not collect your browsing history for this purpose. If you prepare a draft in your own email app, you decide whether to send it.</p>
       </section>

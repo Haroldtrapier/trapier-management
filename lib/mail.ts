@@ -5,6 +5,7 @@ import { SITE } from './site';
 import { mailSenderConfigured, validEmail } from './lead-forms';
 import { acceptedInbox, deliverEmailFirst } from './lead-delivery';
 import { readBoundedJSON } from './request-json';
+import { prepareWebForm, publicFormId } from './form-submission';
 
 type Fields = Record<string, string>;
 type Data = Record<string, unknown>;
@@ -86,6 +87,16 @@ async function forwardToWebhook(payload: Data) {
 // silently create a CRM record that a visitor may duplicate by retrying.
 export async function deliver(type: 'contact' | 'assessment', subject: string, fields: Fields, breakdown?: Data[]) {
   const receiptFields = { ...fields, 'Inquiry reference': randomUUID() };
+  const configured = process.env.WEB3FORMS_FORM_ID?.trim();
+  if (configured) {
+    const id = publicFormId(configured);
+    if (!id) return NextResponse.json({ error: 'Delivery could not be confirmed.' }, { status: 503 });
+    // Return only the prepared submission to the originating browser.
+    // The client still has to get acceptance directly from Web3Forms.
+    return NextResponse.json(prepareWebForm(id, subject, receiptFields), {
+      headers: { 'Cache-Control': 'private, no-store' },
+    });
+  }
   const { emailAccepted, webhookAccepted } = await deliverEmailFirst(
     () => notify(subject, receiptFields),
     process.env.LEAD_WEBHOOK_URL

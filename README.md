@@ -4,13 +4,19 @@ Next.js App Router, React and Tailwind CSS. Use Node 24 with npm. Run `npm ci`, 
 
 ## Site
 
-The home and About pages use the same founder portrait. The Federal buyers page links directly to the PDF in public/. Review it whenever company credentials change. The AI maturity model, eight-question readiness assessment, ROI calculator, contracting services and product pages are available independently. The assessment and calculator work without submitting personal details.
+The About page includes the founder portrait. The Federal buyers page links directly to the PDF in public/. Review it whenever company credentials change. The AI maturity model, eight-question readiness assessment, ROI calculator, contracting services and product pages are available independently. The assessment and calculator work without submitting personal details.
 
 ## Configuration
 
 Keep secrets in the deployment environment. Never commit local environment files. Redeploy after changing environment variables. The public URL defaults to the existing domain in lib/site.ts. Set NEXT_PUBLIC_SITE_URL to the verified HTTPS origin if the launch domain changes. Google Analytics runs only on Vercel production with NEXT_PUBLIC_GA_MEASUREMENT_ID configured.
 
-With Gmail credentials, /api/contact and /api/assessment require email acceptance for the published company inbox in lib/site.ts. The optional HTTPS lead webhook runs only after mail is accepted and does not substitute for the inbox; a webhook failure after acceptance does not ask visitors to submit again. Logs exclude submission content. Without valid sender configuration, the forms prepare a draft locally for the visitor to send. SMTP acceptance is not proof of actual inbox delivery. Delivery failures preserve the fields and offer draft and copy options. Test with an authorized internal recipient and confirm receipt before advertising automatic delivery.
+### Form delivery
+
+Both forms use the same delivery mode. Open the Web3Forms dashboard and confirm a dedicated Trapier Management form lists only info@trapiermanagement.com for notifications. Check its storage retention and leave external integrations and automatic replies off. Set WEB3FORMS_FORM_ID to this form’s public UUID on the preview branch and redeploy. Never supply a private key, login code or password in this field. Web3Forms chooses the destination from the form ID.
+
+With this ID configured, /api/contact and /api/assessment validate the input, calculate the assessment score and prepare a payload. The browser sends that payload directly to Web3Forms. Only a positive provider response counts as an accepted submission. This mode skips SMTP and the optional CRM webhook. Without an ID, Gmail SMTP remains available and the optional HTTPS lead webhook runs only after Gmail accepts mail for the published company inbox. A failed webhook never prompts a duplicate submission. Invalid configuration or a failed send leaves the visitor a draft or copy option.
+
+Before release, use different test references on /contact and /ai-maturity-assessment. Confirm two matching messages in the company inbox, including the score and eight answers on the assessment. Provider acceptance alone cannot establish receipt. Keep tests separate from real inquiries and never include protected information.
 
 Morgan uses the built-in site guide when no AI service is configured or a request fails. To enable generated replies, configure ANTHROPIC_API_KEY and the approved MORGAN_MODEL in the target environment. Keep real visitor data out of tests.
 

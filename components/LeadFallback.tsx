@@ -3,23 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { site } from '@/lib/site';
 
-export async function submitLead(path: '/api/contact' | '/api/assessment', payload: object) {
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 40000);
-  try {
-    const response = await fetch(path, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload), signal: controller.signal, redirect: 'error',
-    });
-    if (response.status === 400) return 'invalid';
-    if (response.ok && (await response.json())?.success === true) return 'sent';
-    return 'error';
-  } catch {
-    return 'error';
-  } finally {
-    clearTimeout(timeout);
-  }
-}
+export { submitLead } from '@/lib/form-submission';
 
 export default function LeadFallback({ subject, body, invalid, drafting }: { drafting: boolean; subject: string; body: string; invalid: boolean }) {
   const [copied, setCopied] = useState<'idle' | 'copied' | 'manual'>('idle');
