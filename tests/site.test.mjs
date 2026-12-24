@@ -56,3 +56,14 @@ test('enterprise positioning and truthful product showcase', () => {
   assert.match(home, /href="\/enterprise"/);
   assert.match(pages.get('/enterprise'), /not a customer case study or a performance claim/);
 });
+
+test('each maturity bar exposes its level to assistive technology', () => {
+  const html = readFileSync('.next/server/app/index.html', 'utf8');
+  const bars = html.match(/<span[^>]*aria-label="[^"]*: level \d of 5"[^>]*>/g) || [];
+  assert.equal(bars.length, 8);
+  for (const bar of bars) assert.match(bar, /role="img"/);
+  // The hidden anti-spam field stays out of the tab order and the accessibility tree.
+  const contact = readFileSync('.next/server/app/contact.html', 'utf8');
+  const field = contact.match(/<input[^>]*name="confirm_details"[^>]*>/)?.[0] || '';
+  for (const attribute of ['hidden=""', 'aria-hidden="true"', 'tabindex="-1"', 'autoComplete="off"']) assert.ok(field.includes(attribute), attribute);
+});

@@ -19,7 +19,7 @@ export default function MaturityVisual() {
         {dims.map(([label, level]) => (
           <li key={label} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 sm:grid-cols-[176px_minmax(0,1fr)]">
             <span className="body-4 text-ink-secondary">{label}</span>
-            <span className="col-span-2 flex gap-1 sm:col-span-1" aria-label={`${label}: level ${level} of 5`}>
+            <span className="col-span-2 flex gap-1 sm:col-span-1" role="img" aria-label={`${label}: level ${level} of 5`}>
               {[1, 2, 3, 4, 5].map((n) => (
                 <span key={n} className={`h-2 flex-1 rounded-full ${n <= level ? 'bg-gold-400' : 'bg-navy-800'}`} />
               ))}

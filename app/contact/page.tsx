@@ -11,7 +11,7 @@ type Errors = Partial<Record<'name' | 'email' | 'message', string>>;
 
 export default function ContactPage() {
   const directSend = useDirectSend();
-  const [form, setForm] = useState({ name: '', email: '', company: '', phone: '', topic: 'assessment', message: '' });
+  const [form, setForm] = useState({ name: '', email: '', company: '', phone: '', topic: 'assessment', message: '', confirm_details: '' });
   const [score, setScore] = useState<string | null>(null);
   const [source, setSource] = useState<string | null>(null);
   const [errors, setErrors] = useState<Errors>({});
@@ -113,6 +113,7 @@ export default function ContactPage() {
             ) : (
               <form onSubmit={onSubmit} noValidate aria-busy={status === 'sending'} className="space-y-6 rounded-2xl border border-line bg-surface-raised p-6 sm:p-8">
                 <fieldset disabled={status === 'sending'} className="min-w-0 space-y-6">
+                  <input hidden aria-hidden="true" tabIndex={-1} autoComplete="off" name="confirm_details" value={form.confirm_details} onChange={set('confirm_details')} />
                   <div className="grid gap-6 sm:grid-cols-2">
                     <div>
                       <label htmlFor="name" className="label">Full name</label>
