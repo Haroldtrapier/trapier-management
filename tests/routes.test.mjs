@@ -72,6 +72,33 @@ const person = {name: 'Fixture Visitor', email: 'fixture@example.test', company:
 const contact = {...person, message: 'Synthetic test inquiry', topic: 'assessment'};
 const assessment = {...person, industry: 'Other', breakdown: dimensions.map(d => ({dimension: d.name, score: 3}))};
 
+test('every page limits scripts, connections and framing to this site and its named services', async () => {
+  for (const path of ['/', '/contact', '/ai-maturity-assessment', '/no-such-page']) {
+    const headers = (await fetch(base + path)).headers;
+    const policy = Object.fromEntries((headers.get('content-security-policy') || '').split('; ').map(d => {
+      const [name, ...sources] = d.split(' ');
+      return [name, sources];
+    }));
+    assert.deepEqual(policy['default-src'], ["'self'"], path);
+    assert.deepEqual(policy['frame-ancestors'], ["'self'"], path);
+    assert.deepEqual(policy['object-src'], ["'none'"], path);
+    assert.deepEqual(policy['base-uri'], ["'self'"], path);
+    assert.deepEqual(policy['form-action'], ["'self'"], path);
+    assert.ok(policy['connect-src'].includes('https://api.web3forms.com'), path);
+    // Outside a Vercel preview, no third party but Google Analytics may run script.
+    assert.deepEqual(policy['script-src'], ["'self'", "'unsafe-inline'", 'https://www.googletagmanager.com'], path);
+    assert.ok(!/unsafe-eval|vercel\.live|\*(?!\.)/.test(headers.get('content-security-policy')), path);
+    assert.equal(headers.get('x-frame-options'), 'SAMEORIGIN', path);
+    assert.equal(headers.get('x-content-type-options'), 'nosniff', path);
+  }
+});
+test('an inquiry with the hidden field filled is rejected on both forms', async () => {
+  assert.equal((await post('/api/contact', {...contact, confirm_details: 'https://spam.example'})).status, 400);
+  assert.equal((await post('/api/assessment', {...assessment, confirm_details: 'x'})).status, 400);
+  // The same inquiries without it pass validation and reach the delivery step.
+  assert.equal((await post('/api/contact', {...contact, confirm_details: ''})).status, 503);
+  assert.equal((await post('/api/assessment', {...assessment, confirm_details: ''})).status, 503);
+});
 test('contact route cannot report success with no mailbox integration', async () => {
   const result = await post('/api/contact', {...contact, source: 'enterprise'});
   assert.equal(result.status, 503);

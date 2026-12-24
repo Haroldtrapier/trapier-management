@@ -21,6 +21,9 @@ export function line(value: unknown, limit: number) {
 }
 
 export function contactInfo(data: Data) {
+  // Hidden form field that people never see or fill. A value means a script
+  // filled every input, so the inquiry is rejected like any invalid form.
+  if (data.confirm_details) return null;
   const Name = line(data.name, 120);
   const Email = line(data.email, 254);
   const Company = line(data.company, 160);

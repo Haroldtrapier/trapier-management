@@ -13,7 +13,7 @@ export default function AIMaturityAssessment() {
   const [source, setSource] = useState<string | null>(null);
   useEffect(() => { setSource(leadSource(new URLSearchParams(window.location.search).get('source'))); }, []);
   const [answers, setAnswers] = useState<number[]>([]);
-  const [form, setForm] = useState({ name: '', email: '', company: '', industry: '', phone: '' });
+  const [form, setForm] = useState({ name: '', email: '', company: '', industry: '', phone: '', confirm_details: '' });
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error' | 'invalid' | 'draft'>('idle');
 
   const done = answers.length === dimensions.length;
@@ -48,7 +48,7 @@ export default function AIMaturityAssessment() {
     setAnswers([]);
     setCurrent(0);
     setStatus('idle');
-    setForm({ name: '', email: '', company: '', industry: '', phone: '' });
+    setForm({ name: '', email: '', company: '', industry: '', phone: '', confirm_details: '' });
   };
 
   const set = (k: keyof typeof form) => (ev: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
@@ -167,6 +167,7 @@ export default function AIMaturityAssessment() {
                     )}
                     <form onSubmit={submit} aria-busy={status === 'sending'} className="mt-8">
                       <fieldset disabled={status === 'sending'} className="grid min-w-0 gap-6 sm:grid-cols-2">
+                        <input hidden aria-hidden="true" tabIndex={-1} autoComplete="off" name="confirm_details" value={form.confirm_details} onChange={set('confirm_details')} />
                         <div><label htmlFor="a-name" className="label">Full name</label><input id="a-name" maxLength={120} pattern=".*\S.*" title="Enter at least one non-space character." required className="field" autoComplete="name" value={form.name} onChange={set('name')} /></div>
                         <div><label htmlFor="a-email" className="label">Work email</label><input id="a-email" maxLength={254} type="email" required className="field" autoComplete="email" value={form.email} onChange={set('email')} /></div>
                         <div><label htmlFor="a-company" className="label">Organization</label><input id="a-company" maxLength={160} pattern=".*\S.*" title="Enter at least one non-space character." required className="field" autoComplete="organization" value={form.company} onChange={set('company')} /></div>
